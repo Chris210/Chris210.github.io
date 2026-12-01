@@ -1050,7 +1050,7 @@
         <h2 class="filter-heading" id="key-heading">Map key</h2>
         <ul id="sdca-key" aria-labelledby="key-heading">
           <li class="key-item" data-key="placement"><span class="swatch placement" aria-hidden="true"></span><span class="key-label">Student placements</span></li>
-          <li class="key-item" data-key="exchange"><span class="swatch exchange" aria-hidden="true"></span><span class="key-label">University partners</span></li>
+          <li class="key-item" data-key="exchange"><span class="swatch exchange" aria-hidden="true"></span><span class="key-label">Student exchange</span></li>
         </ul>
         <p class="usage-tip"><strong>Explore the map:</strong> Select a dot to view its details. If locations overlap, choose from the list or zoom in. Use +/− to zoom.</p>
       </div>
@@ -1455,10 +1455,10 @@
     "filterTitle": "Map key",
     "all": "All locations",
     "placement": "Student placements",
-    "exchange": "Exchange programmes",
+    "exchange": "Student exchange",
     "statusAll": "Showing all locations.",
     "statusPlacement": "Showing student placements.",
-    "statusExchange": "Showing exchange programmes.",
+    "statusExchange": "Showing student exchange locations.",
     "tipHead": "Explore the map:",
     "tip": "Select a dot to view its details. If locations overlap, choose from the list or zoom in. Use +/− to zoom.",
     "searchButton": "Search partners by name",
@@ -1472,7 +1472,7 @@
     "visit": "Visit partner website ↗",
     "translate": "Translate details ↗",
     "placementSing": "Student Placement",
-    "exchangeSing": "Exchange Programme",
+    "exchangeSing": "Student exchange",
     "globalCat": "Global Engagement",
     "nearby": "locations nearby",
     "nearbyIntro": "Several points are close together. Choose a location, or zoom in.",
@@ -1491,7 +1491,7 @@
     "filterTitle": "地图图例",
     "all": "全部地点",
     "placement": "学生实习",
-    "exchange": "交流项目",
+    "exchange": "学生交流",
     "statusAll": "显示全部地点。",
     "statusPlacement": "仅显示学生实习地点。",
     "statusExchange": "仅显示交流项目地点。",
@@ -1527,7 +1527,7 @@
     "filterTitle": "地圖圖例",
     "all": "所有地點",
     "placement": "學生實習",
-    "exchange": "交流計畫",
+    "exchange": "學生交流",
     "statusAll": "顯示所有地點。",
     "statusPlacement": "僅顯示學生實習地點。",
     "statusExchange": "僅顯示交流計畫地點。",
@@ -1887,7 +1887,7 @@
     "filterTitle": "地図の凡例",
     "all": "すべての地点",
     "placement": "学生の実習先",
-    "exchange": "交換留学プログラム",
+    "exchange": "学生交換留学",
     "statusAll": "すべての地点を表示しています。",
     "statusPlacement": "学生の実習先を表示しています。",
     "statusExchange": "交換留学プログラムを表示しています。",
@@ -2711,7 +2711,7 @@
       setText('.filter-heading','filterTitle');
       for (const [kind,key] of [['placement','placement'],['exchange','exchange']]) {
         const label = document.querySelector(`.key-item[data-key="${kind}"] .key-label`);
-        if (label) label.textContent = kind === "exchange" ? (({en:"University partners","zh-CN":"大学合作伙伴","zh-TW":"大學合作夥伴",ja:"大学パートナー",hi:"विश्वविद्यालय साझेदार",ar:"شركاء الجامعات"})[currentLanguage] || "University partners") : t(key);
+        if (label) label.textContent = t(key);
       }
       const tip = document.querySelector('.usage-tip');
       tip.replaceChildren();
@@ -3783,7 +3783,7 @@
     document.getElementById('browse-toggle')?.click();
   });
 </script>
-<script src="./v2-i18n.js?v=location-label-20261120"></script>
+<script src="./v2-i18n.js?v=student-placements-exchange-20261201"></script>
 <script src="./case-studies-data.js?v=20261126-partner-removal"></script>
 <script src="./v2-activity-stories.js?v=editorial-activity-20261120"></script>
 <script src="./partner-themes-data.js?v=20261126-partner-removal"></script>
@@ -3791,8 +3791,8 @@
 <script src="./v2-theme-discovery.js?v=partner-country-fallback-20261126"></script>
 <script src="./v2-case-studies.js?v=case-chooser-year-sort-1"></script>
 <script src="./v2-excellence.js?v=qs-priority-excellence-28"></script>
-<script src="./v2.js?v=mobile-drawer-no-chevron-20261126"></script>
-<script src="./v2-localise.js?v=hongkong-sar-20261120"></script>
+<script src="./v2.js?v=student-placements-exchange-20261201"></script>
+<script src="./v2-localise.js?v=student-placements-exchange-20261201"></script>
 <script src="./v2-theme.js?v=cluster-prototype-20261126"></script>
 <script src="./v2-collaborate.js?v=records-footer-4"></script>
 </body>
