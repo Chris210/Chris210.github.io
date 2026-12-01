@@ -41,7 +41,9 @@ const staticText={
  'Top 50 in the world for Art and Design':'ranking',
  'Top 50 in the world for Art and Design · QS 2026':'ranking',
  'QS World University Rankings by Subject 2026':'rankSource',
+ 'Student exchange':'universityPartners',
  'Exchange universities':'universityPartners',
+ 'Student placements':'employerPlacements',
  'Employers & placements':'employerPlacements',
  'Featured Partners':'featured',
  'Featured partners':'featured',
@@ -53,8 +55,10 @@ const staticText={
  'Employers':'employers',
  'Studios':'studios',
  'University':'universities',
+ 'Student placement host':'globalEmployer',
  'Global employer':'globalEmployer',
  'Design studio':'designStudio',
+ 'Student exchange partner':'exchangeUniversity',
  'Exchange university':'exchangeUniversity',
  'Category':'category',
  'Relationship':'relationship',
@@ -92,7 +96,9 @@ const staticText={
  'Search partners and places worldwide':'searchWorldwide',
  '50 featured partners':'featuredCount',
  '50 organisations':'directoryTitle',
+ 'student placement hosts':'hosts',
  'placement hosts':'hosts',
+ 'student exchange partners':'universityPartners',
  'exchange universities':'universityPartners',
  'featured partners':'featured',
  'SDCA Student Placement':'studentPlacement',
@@ -145,11 +151,11 @@ function translateString(str,element){
  if((match=/^View all (\d+)$/.exec(value)))return t('viewAll',{count:number(Number(match[1]))});
  if((match=/^Take the tour: (\d+) featured partners$/.exec(value)))return t('takeTour',{count:number(Number(match[1]))});
  if((match=/^(\d+) featured partners$/.exec(value)))return t('featuredCount',{count:number(Number(match[1]))});
- if((match=/^(\d+) placement hosts$/.exec(value)))return t('hosts',{count:number(Number(match[1]))});
- if((match=/^(Employers|Studios|Universities) (\d+)$/.exec(value)))
-   return t({Employers:'employers',Studios:'studios',Universities:'universities'}[match[1]])+' '+number(Number(match[2]));
- if((match=/^(Global employers|Design studios|Universities) · (\d+)$/.exec(value)))
-   return t({'Global employers':'employers','Design studios':'studios','Universities':'universities'}[match[1]])+' · '+number(Number(match[2]));
+ if((match=/^(\d+) (?:student )?placement hosts$/.exec(value)))return t('hosts',{count:number(Number(match[1]))});
+ if((match=/^(Employers|Placement hosts|Studios|Design studios|Universities) (\d+)$/.exec(value)))
+   return t({Employers:'employers','Placement hosts':'employers',Studios:'studios','Design studios':'studios',Universities:'universities'}[match[1]])+' '+number(Number(match[2]));
+ if((match=/^(Global employers|Student placement hosts|Design studios|Universities) · (\d+)$/.exec(value)))
+   return t({'Global employers':'employers','Student placement hosts':'employers','Design studios':'studios','Universities':'universities'}[match[1]])+' · '+number(Number(match[2]));
  if((match=/^Featured partner (\d+) of (\d+)(?: ·)?$/.exec(value)))
    return t('featuredPosition',{index:number(Number(match[1])),total:number(Number(match[2]))})+(value.endsWith('·')?' ·':'');
  if(value==='Next featured partner →')return t('next')+' '+t('featured')+' →';
