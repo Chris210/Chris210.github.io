@@ -3189,7 +3189,7 @@
             "showFeatured": "Show featured",
             "academic": "Academic institutions",
             "design": "Design studios and consultancies",
-            "employers": "Global employers",
+            "employers": "Student placement hosts",
             "featuredCount": "{count} shortlisted organisations found across the world map.",
             "featuredEmpty": "No shortlisted organisations found in the published world map data.",
             "featuredLoading": "Checking featured partners across the world map…",
@@ -3405,7 +3405,7 @@
             "allCount": "يوجد {count} موقعًا في عرض الخريطة الحالي."
       }
 };
-    const featuredT = key => (featuredLabels[currentLanguage] || featuredLabels.en)[key];
+    const featuredT = key => key === 'employers' ? t('placement') : (featuredLabels[currentLanguage] || featuredLabels.en)[key];
     const normalizedName = value => String(value || '').normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase().replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim();
