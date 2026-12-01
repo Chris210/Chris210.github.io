@@ -99,7 +99,7 @@ const place=f=>{
 };
 const category=i=>groups.find(g=>g.id===i.group)||groups[0];
 const root=element('div');root.id='v2-root';
-root.innerHTML="\n<div id=\"v2-home\">\n  <div class=\"v2-logo-line\"><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><button class=\"v2-icon-btn\" id=\"v2-collapse\" type=\"button\" aria-label=\"Minimise panel\">›</button></div>\n  <a class=\"v2-overline v2-school-link\" href=\"https://www.lboro.ac.uk/schools/design-creative-arts/\" target=\"_blank\" rel=\"noopener noreferrer\">School of Design and Creative Arts</a>\n  <h1 class=\"v2-h1\">Loughborough Global<br>Creative Network</h1>\n  <p class=\"v2-subtitle\">Connecting world-leading creativity, education and industry.</p>\n  <div class=\"v2-accolade\"><span class=\"v2-award\" aria-hidden=\"true\"><svg viewBox=\"0 0 28 30\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14 2.5 2.7 2.4 3.4-.2.6 3.4 2.7 2-1.7 3 1.1 3.3-3.3 1.3-1.7 2.8-3.8-1-3.8 1-1.7-2.8-3.3-1.3 1.1-3.3-1.7-3 2.7-2 .6-3.4 3.4.2Z\"/><circle cx=\"14\" cy=\"12.6\" r=\"4.3\"/><path d=\"m10.5 20.4-2.2 7 5.7-2.7 5.7 2.7-2.2-7\"/></svg></span><div><a class=\"v2-ranking-link\" href=\"https://www.topuniversities.com/university-subject-rankings/art-design?page=1\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View QS Art and Design subject rankings (opens in a new tab)\"><strong>Top 50 in the world for Art and Design</strong></a><small>QS World University Rankings by Subject 2026</small></div></div>\n  <div class=\"v2-search-wrap\"><label for=\"v2-search\" class=\"visually-hidden\">Search all partners worldwide</label><span class=\"v2-search-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.9\" cy=\"10.9\" r=\"6.8\"/><path d=\"m16 16 5 5\"/></svg></span><input class=\"v2-search-input\" id=\"v2-search\" type=\"search\" autocomplete=\"off\" placeholder=\"Search partners, places or themes\"><div id=\"v2-search-results\" hidden role=\"listbox\" aria-label=\"Worldwide partner search results\"></div></div>\n  <div class=\"v2-category-legend\" role=\"group\" aria-label=\"Map marker colours\"><span><i class=\"v2-category-dot placement\" aria-hidden=\"true\"></i>Student placements</span><span><i class=\"v2-category-dot exchange\" aria-hidden=\"true\"></i>Student exchange</span></div>\n  <div class=\"v2-heading-row\"><h2><span class=\"v2-star\" aria-hidden=\"true\">★</span>Featured Partners</h2><button type=\"button\" class=\"v2-link-btn\" id=\"v2-view-all\">View all 50</button></div>\n  <div class=\"v2-tabs\" role=\"tablist\" aria-label=\"Featured partner categories\"></div>\n  <div class=\"v2-tiles\" id=\"v2-tiles\" aria-live=\"polite\"></div>\n  <div class=\"v2-data-note\"><span aria-hidden=\"true\">ⓘ</span><span id=\"v2-records-updated\" data-added-iso=\"2026-11-18\">SDCA records updated 18 Nov 2026</span></div>\n</div>\n<div id=\"v2-mobile-nav\"><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><strong>Loughborough Global<br>Creative Network</strong></div>\n<div id=\"v2-mobile-accolade\"><svg viewBox=\"0 0 28 30\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14 2.5 2.7 2.4 3.4-.2.6 3.4 2.7 2-1.7 3 1.1 3.3-3.3 1.3-1.7 2.8-3.8-1-3.8 1-1.7-2.8-3.3-1.3 1.1-3.3-1.7-3 2.7-2 .6-3.4 3.4.2Z\"/><circle cx=\"14\" cy=\"12.6\" r=\"4.3\"/><path d=\"m10.5 20.4-2.2 7 5.7-2.7 5.7 2.7-2.2-7\"/></svg> &nbsp;<a class=\"v2-ranking-link\" href=\"https://www.topuniversities.com/university-subject-rankings/art-design?page=1\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View QS Art and Design subject rankings (opens in a new tab)\">Top 50 in the world for Art and Design · QS 2026</a></div>\n<div class=\"v2-metrics\" id=\"v2-metrics\" aria-label=\"Global network figures\"><span><b>50</b>featured partners</span><span><b id=\"v2-placement-count\">—</b>student placement hosts</span><span><b id=\"v2-exchange-count\">—</b>student exchange partners</span></div>\n<button type=\"button\" class=\"v2-cta\" id=\"v2-start-tour\"><span class=\"v2-play\" aria-hidden=\"true\">▶</span>Take the tour: 50 featured partners</button>\n<div id=\"v2-compact-header\" hidden><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><strong>Loughborough Global Creative Network</strong><button type=\"button\" class=\"v2-icon-btn\" id=\"v2-compact-search\" aria-label=\"Search partners\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.9\" cy=\"10.9\" r=\"6.8\"/><path d=\"m16 16 5 5\"/></svg></button><button type=\"button\" class=\"v2-icon-btn\" id=\"v2-return-home\" aria-label=\"Return to map\">‹</button></div>\n<aside id=\"v2-spotlight\" hidden aria-label=\"Featured partner details\"></aside>\n<div id=\"v2-overlay-scrim\" hidden></div>\n<section id=\"v2-directory\" hidden aria-label=\"50 featured partners\">\n <div class=\"v2-dir-header\"><button type=\"button\" class=\"v2-icon-btn\" id=\"v2-directory-back\" aria-label=\"Back to map\">‹</button><div class=\"v2-dir-title\"><small>Featured Partners</small><h2>50 organisations our students and staff work with</h2></div><button type=\"button\" class=\"v2-pdf\" id=\"v2-directory-print\">Download PDF</button></div>\n <div class=\"v2-dir-grid\" id=\"v2-dir-grid\"></div>\n</section>\n<section id=\"v2-tour-mode\" hidden aria-live=\"polite\">\n <div id=\"v2-tour-header\"><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><strong>Loughborough Global Creative Network</strong></div>\n \n <div id=\"v2-tour-card\"><button type=\"button\" id=\"v2-exit-tour\" aria-label=\"Exit guided tour\" title=\"Exit guided tour\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6 18 18M18 6 6 18\"/></svg><span>Exit tour</span></button><div class=\"v2-spot-header\"><span class=\"v2-badge\"><span class=\"v2-badge-star\" aria-hidden=\"true\">★</span><span class=\"v2-badge-text\">Featured partner</span></span><span class=\"v2-spot-type\" id=\"v2-tour-kind\"></span></div><h2 id=\"v2-tour-name\"></h2><p id=\"v2-tour-desc\"></p><div id=\"v2-tour-location\" class=\"v2-tour-location\"></div><div id=\"v2-tour-qs\" class=\"v2-tour-qs\" hidden></div><div id=\"v2-tour-relationship\" class=\"v2-tour-relationship\"></div><a id=\"v2-tour-website\" class=\"v2-tour-website\" target=\"_blank\" rel=\"noopener noreferrer\" hidden>Visit website ↗</a><div class=\"v2-tour-progress\"><div id=\"v2-tour-progress-active\"></div></div><div class=\"v2-tour-step-line\"><strong id=\"v2-tour-count\"></strong><span id=\"v2-tour-next\"></span></div><div class=\"v2-tour-countdown\" role=\"timer\" aria-label=\"Time until the next partner\"><span id=\"v2-tour-countdown-status\">Next stop in</span><div class=\"v2-countdown-track\" aria-hidden=\"true\"><div id=\"v2-countdown-fill\"></div></div><strong id=\"v2-tour-countdown-seconds\">9s</strong></div><div class=\"v2-tour-actions\"><button type=\"button\" id=\"v2-tour-prev\" aria-label=\"Previous partner\">‹</button><button type=\"button\" id=\"v2-tour-pause\" class=\"v2-pause\" aria-label=\"Pause tour\">Ⅱ</button><button type=\"button\" id=\"v2-tour-next-btn\" aria-label=\"Next partner\">›</button></div></div>\n</section>";
+root.innerHTML="\n<div id=\"v2-home\">\n  <div class=\"v2-logo-line\"><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><button class=\"v2-icon-btn\" id=\"v2-collapse\" type=\"button\" aria-label=\"Minimise panel\">›</button></div>\n  <a class=\"v2-overline v2-school-link\" href=\"https://www.lboro.ac.uk/schools/design-creative-arts/\" target=\"_blank\" rel=\"noopener noreferrer\">School of Design and Creative Arts</a>\n  <h1 class=\"v2-h1\">Loughborough Global<br>Creative Network</h1>\n  <p class=\"v2-subtitle\">Connecting world-leading creativity, education and industry.</p>\n  <div class=\"v2-accolade\"><span class=\"v2-award\" aria-hidden=\"true\"><svg viewBox=\"0 0 28 30\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14 2.5 2.7 2.4 3.4-.2.6 3.4 2.7 2-1.7 3 1.1 3.3-3.3 1.3-1.7 2.8-3.8-1-3.8 1-1.7-2.8-3.3-1.3 1.1-3.3-1.7-3 2.7-2 .6-3.4 3.4.2Z\"/><circle cx=\"14\" cy=\"12.6\" r=\"4.3\"/><path d=\"m10.5 20.4-2.2 7 5.7-2.7 5.7 2.7-2.2-7\"/></svg></span><div><a class=\"v2-ranking-link\" href=\"https://www.topuniversities.com/university-subject-rankings/art-design?page=1\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View QS Art and Design subject rankings (opens in a new tab)\"><strong>Top 50 in the world for Art and Design</strong></a><small>QS World University Rankings by Subject 2026</small></div></div>\n  <div class=\"v2-search-wrap\"><label for=\"v2-search\" class=\"visually-hidden\">Search all partners worldwide</label><span class=\"v2-search-icon\" aria-hidden=\"true\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.9\" cy=\"10.9\" r=\"6.8\"/><path d=\"m16 16 5 5\"/></svg></span><input class=\"v2-search-input\" id=\"v2-search\" type=\"search\" autocomplete=\"off\" placeholder=\"Search partners, places or themes\"><div id=\"v2-search-results\" hidden role=\"listbox\" aria-label=\"Worldwide partner search results\"></div></div>\n  <div class=\"v2-category-legend\" role=\"group\" aria-label=\"Map marker colours\"><button type=\"button\" class=\"v2-category-switch\" data-category=\"placement\" role=\"switch\" aria-checked=\"true\" aria-labelledby=\"v2-switch-placement-label\"><i class=\"v2-category-dot placement\" aria-hidden=\"true\"></i><span class=\"v2-category-switch-label\" id=\"v2-switch-placement-label\">Student placements</span><span class=\"v2-switch-track\" aria-hidden=\"true\"></span></button><button type=\"button\" class=\"v2-category-switch\" data-category=\"exchange\" role=\"switch\" aria-checked=\"true\" aria-labelledby=\"v2-switch-exchange-label\"><i class=\"v2-category-dot exchange\" aria-hidden=\"true\"></i><span class=\"v2-category-switch-label\" id=\"v2-switch-exchange-label\">Student exchange</span><span class=\"v2-switch-track\" aria-hidden=\"true\"></span></button></div>\n  <div class=\"v2-heading-row\"><h2><span class=\"v2-star\" aria-hidden=\"true\">★</span>Featured Partners</h2><button type=\"button\" class=\"v2-link-btn\" id=\"v2-view-all\">View all 50</button></div>\n  <div class=\"v2-tabs\" role=\"tablist\" aria-label=\"Featured partner categories\"></div>\n  <div class=\"v2-tiles\" id=\"v2-tiles\" aria-live=\"polite\"></div>\n  <div class=\"v2-data-note\"><span aria-hidden=\"true\">ⓘ</span><span id=\"v2-records-updated\" data-added-iso=\"2026-11-18\">SDCA records updated 18 Nov 2026</span></div>\n</div>\n<div id=\"v2-mobile-nav\"><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><strong>Loughborough Global<br>Creative Network</strong></div>\n<div id=\"v2-mobile-accolade\"><svg viewBox=\"0 0 28 30\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"m14 2.5 2.7 2.4 3.4-.2.6 3.4 2.7 2-1.7 3 1.1 3.3-3.3 1.3-1.7 2.8-3.8-1-3.8 1-1.7-2.8-3.3-1.3 1.1-3.3-1.7-3 2.7-2 .6-3.4 3.4.2Z\"/><circle cx=\"14\" cy=\"12.6\" r=\"4.3\"/><path d=\"m10.5 20.4-2.2 7 5.7-2.7 5.7 2.7-2.2-7\"/></svg> &nbsp;<a class=\"v2-ranking-link\" href=\"https://www.topuniversities.com/university-subject-rankings/art-design?page=1\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"View QS Art and Design subject rankings (opens in a new tab)\">Top 50 in the world for Art and Design · QS 2026</a></div>\n<div class=\"v2-metrics\" id=\"v2-metrics\" aria-label=\"Global network figures\"><span><b>50</b>featured partners</span><span><b id=\"v2-placement-count\">—</b>student placement hosts</span><span><b id=\"v2-exchange-count\">—</b>student exchange partners</span></div>\n<button type=\"button\" class=\"v2-cta\" id=\"v2-start-tour\"><span class=\"v2-play\" aria-hidden=\"true\">▶</span>Take the tour: 50 featured partners</button>\n<div id=\"v2-compact-header\" hidden><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><strong>Loughborough Global Creative Network</strong><button type=\"button\" class=\"v2-icon-btn\" id=\"v2-compact-search\" aria-label=\"Search partners\"><svg viewBox=\"0 0 24 24\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"10.9\" cy=\"10.9\" r=\"6.8\"/><path d=\"m16 16 5 5\"/></svg></button><button type=\"button\" class=\"v2-icon-btn\" id=\"v2-return-home\" aria-label=\"Return to map\">‹</button></div>\n<aside id=\"v2-spotlight\" hidden aria-label=\"Featured partner details\"></aside>\n<div id=\"v2-overlay-scrim\" hidden></div>\n<section id=\"v2-directory\" hidden aria-label=\"50 featured partners\">\n <div class=\"v2-dir-header\"><button type=\"button\" class=\"v2-icon-btn\" id=\"v2-directory-back\" aria-label=\"Back to map\">‹</button><div class=\"v2-dir-title\"><small>Featured Partners</small><h2>50 organisations our students and staff work with</h2></div><button type=\"button\" class=\"v2-pdf\" id=\"v2-directory-print\">Download PDF</button></div>\n <div class=\"v2-dir-grid\" id=\"v2-dir-grid\"></div>\n</section>\n<section id=\"v2-tour-mode\" hidden aria-live=\"polite\">\n <div id=\"v2-tour-header\"><a class=\"v2-logo-link\" href=\"https://www.lboro.ac.uk/\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"Visit Loughborough University website (opens in a new tab)\"><picture><source media=\"(prefers-color-scheme: dark)\" srcset=\"https://chris210.github.io/LU-logo-white.png\"><img class=\"v2-brand-logo\" src=\"./LU-logo-primary.svg\" alt=\"Loughborough University\"></picture></a><strong>Loughborough Global Creative Network</strong></div>\n \n <div id=\"v2-tour-card\"><button type=\"button\" id=\"v2-exit-tour\" aria-label=\"Exit guided tour\" title=\"Exit guided tour\"><svg viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" xmlns=\"http://www.w3.org/2000/svg\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M6 6 18 18M18 6 6 18\"/></svg><span>Exit tour</span></button><div class=\"v2-spot-header\"><span class=\"v2-badge\"><span class=\"v2-badge-star\" aria-hidden=\"true\">★</span><span class=\"v2-badge-text\">Featured partner</span></span><span class=\"v2-spot-type\" id=\"v2-tour-kind\"></span></div><h2 id=\"v2-tour-name\"></h2><p id=\"v2-tour-desc\"></p><div id=\"v2-tour-location\" class=\"v2-tour-location\"></div><div id=\"v2-tour-qs\" class=\"v2-tour-qs\" hidden></div><div id=\"v2-tour-relationship\" class=\"v2-tour-relationship\"></div><a id=\"v2-tour-website\" class=\"v2-tour-website\" target=\"_blank\" rel=\"noopener noreferrer\" hidden>Visit website ↗</a><div class=\"v2-tour-progress\"><div id=\"v2-tour-progress-active\"></div></div><div class=\"v2-tour-step-line\"><strong id=\"v2-tour-count\"></strong><span id=\"v2-tour-next\"></span></div><div class=\"v2-tour-countdown\" role=\"timer\" aria-label=\"Time until the next partner\"><span id=\"v2-tour-countdown-status\">Next stop in</span><div class=\"v2-countdown-track\" aria-hidden=\"true\"><div id=\"v2-countdown-fill\"></div></div><strong id=\"v2-tour-countdown-seconds\">9s</strong></div><div class=\"v2-tour-actions\"><button type=\"button\" id=\"v2-tour-prev\" aria-label=\"Previous partner\">‹</button><button type=\"button\" id=\"v2-tour-pause\" class=\"v2-pause\" aria-label=\"Pause tour\">Ⅱ</button><button type=\"button\" id=\"v2-tour-next-btn\" aria-label=\"Next partner\">›</button></div></div>\n</section>";
 // Match the displayed edition to Loughborough's source-backed Art & Design result.
 root.innerHTML=root.innerHTML.replace(/QS World University Rankings by Subject 2026/g,'QS World University Rankings by Subject '+homeArtYear)
  .replace(/QS 2026/g,'QS '+homeArtYear);
@@ -207,7 +207,7 @@ function clearSelectedPartnerMarker(){
 function showSelectedPartnerMarker(item){
  clearSelectedPartnerMarker();
  const feature=find(item);
- if(!located(feature))return;
+ if(!located(feature)||!api.isMapFeatureVisible(feature))return;
  // Mapbox's HTML marker stays exactly on the partner coordinates throughout camera flights.
  const pin=element('div','v2-selected-marker');
  pin.setAttribute('role','img');
@@ -741,7 +741,7 @@ function resolveTourLocation(feature,sequence){
 function showTourMarker(item){
  clearTourMarker();
  const f=find(item);
- if(!located(f))return;
+ if(!located(f)||!api.isMapFeatureVisible(f))return;
  const pin=element('div','v2-tour-site-marker');
  pin.append(element('span','v2-tour-site-dot'));
  const label=element('div','v2-tour-site-label');
@@ -871,9 +871,9 @@ function mapStyle(){
  // Styling must not override the country-aware initial camera in index.html.
 }
 // The clustering index decides where bubbles appear, not what their labels count.
-let lastCoverageSignature='',lastCoverageData='',coveragePartners=[];
+let lastCoverageSignature='',lastCoverageData='',coveragePartners=[],categoryRefreshPending=false;
 function updateDiskCoverage(){
- if(!map.getLayer('v2-key-cluster-seeds')||!map.getSource('v2-key-disk-coverage'))return;
+ if(!map.getLayer('v2-key-cluster-seeds')||!map.getSource('v2-key-disk-coverage')||!map.isSourceLoaded('v2-key-partners'))return;
  const seeds=new Map();
  for(const f of map.queryRenderedFeatures({layers:['v2-key-cluster-seeds']})){
   if(f.geometry?.type==='Point')seeds.set(f.properties.cluster_id,f);
@@ -911,6 +911,7 @@ function updateDiskCoverage(){
    const dx=partner.point.x-point.x,dy=partner.point.y-point.y;
    if(dx*dx+dy*dy<=radiusSquared)included.set(partner.name,Boolean(included.get(partner.name)||partner.exchange));
   }
+  if(!included.size)continue;
   const exchangeCount=[...included.values()].filter(Boolean).length;
   disks.push({type:'Feature',geometry:{type:'Point',coordinates:coords},properties:{cluster:true,cluster_id:p.cluster_id,point_count:included.size,exchangeCount,diskRadius,haloRadius}});
  }
@@ -920,25 +921,29 @@ function updateDiskCoverage(){
  map.getSource('v2-key-disk-coverage').setData({type:'FeatureCollection',features:disks});
 }
 function highlight(){
- if(!map.loaded()||api.status()!=='ready')return;
+ if(api.status()!=='ready'||(!map.getSource('v2-key-partners')&&!map.isStyleLoaded()))return;
  // Match the master layer's featured aliases, including additional locations
  // of a featured organisation; deduplicate coincident records for that partner.
  const seen=new Set(),features=[];
  coveragePartners=[];
- for(const f of api.allFeatures()){
+ for(const f of api.mapFeatures()){
   if(!located(f))continue;
   const i=itemOf(f);
-  coveragePartners.push({coords:f.geometry.coordinates,name:normalize(i?.name||f.properties?.name)||String(f.properties?.name||f.id),exchange:/^(Exchange Programme|Academic Collaboration)$/.test(String(f.properties?.group||''))});
+  coveragePartners.push({coords:f.geometry.coordinates,name:normalize(i?.name||f.properties?.name)||String(f.properties?.name||f.id),exchange:api.mapCategoryOf(f)==='exchange'});
   if(!i)continue;
   const key=JSON.stringify([i.name,f.geometry.coordinates]);
   if(seen.has(key))continue;
   seen.add(key);
-  features.push({type:'Feature',properties:{name:i.name,markerType:/^(Exchange Programme|Academic Collaboration)$/.test(String(f.properties?.group||''))?'exchange':'placement'},geometry:f.geometry});
+  features.push({type:'Feature',properties:{name:i.name,markerType:api.mapCategoryOf(f)},geometry:f.geometry});
  }
  const collection={type:'FeatureCollection',features};
- if(!features.length)return;
  const existing=map.getSource('v2-key-partners');
- if(existing){lastCoverageSignature='';existing.setData(collection);return;}
+ if(existing){
+  lastCoverageSignature='';lastCoverageData='';categoryRefreshPending=false;
+  existing.setData(collection);
+  map.getSource('v2-key-disk-coverage')?.setData({type:'FeatureCollection',features:[]});
+  return;
+ }
  try{
   map.addSource('v2-key-partners',{type:'geojson',data:collection,cluster:true,clusterRadius:54,clusterMaxZoom:5,clusterProperties:{exchangeCount:['+',['case',['==',['get','markerType'],'exchange'],1,0]]}});
   // Transparent seed circles remain queryable; the displayed disks use a separate source.
@@ -988,6 +993,7 @@ function highlight(){
     paint:{'text-color':'#34125e','text-halo-color':'#ffffff','text-halo-width':2}});
   map.on('render',updateDiskCoverage);
   window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{lastCoverageSignature='';map.triggerRepaint();});
+  categoryRefreshPending=false;
   updateDiskCoverage();
   map.on('click','v2-key-clusters',e=>{
    const f=e.features?.[0];if(!f)return;
@@ -997,6 +1003,27 @@ function highlight(){
   });
  }catch(e){console.warn('Featured marker cluster could not be created',e);}
 }
+function syncCategorySwitches(){
+ const visibility=api.getMapCategoryVisibility();
+ home.querySelectorAll('.v2-category-switch').forEach(button=>{
+  button.setAttribute('aria-checked',String(visibility[button.dataset.category]));
+ });
+}
+home.querySelectorAll('.v2-category-switch').forEach(button=>{
+ button.addEventListener('click',()=>{
+  const category=button.dataset.category;
+  api.setMapCategoryVisible(category,!api.getMapCategoryVisibility()[category]);
+ });
+});
+window.addEventListener('sdca-map-category-change',()=>{
+ syncCategorySwitches();
+ categoryRefreshPending=true;
+ clearSelectedPartnerMarker();clearTourMarker();
+ if(mode==='spotlight'&&activeSpotlightItem)showSelectedPartnerMarker(activeSpotlightItem);
+ if(mode==='tour'&&ordered[tourIndex])showTourMarker(ordered[tourIndex]);
+ highlight();
+});
+syncCategorySwitches();
 window.SDCA_V2={
  pauseTour(){pauseTour();},
  handleMapClick(e){
@@ -1004,7 +1031,8 @@ window.SDCA_V2={
   const hits=map.queryRenderedFeatures(e.point,{layers:['v2-key-points','v2-key-clusters']});
   if(!hits.length)return false;
   const f=hits[0];
-  if(f.properties?.cluster){return true;} // Layer-specific cluster handler zooms into the group.
+  if(!f.properties?.cluster&&!api.getMapCategoryVisibility()[f.properties?.markerType])return false;
+   if(f.properties?.cluster){return true;} // Layer-specific cluster handler zooms into the group.
   const item=itemOf(f);
   if(item){openPartner(item);return true;}
   return false;
@@ -1055,7 +1083,7 @@ api.startLookup()?.then(()=>{refreshAudienceOrder();tiles();directory();renderCo
 Promise.resolve(window.__sdcaV2IpCountryPromise).catch(()=>null).then(()=>{exhibitionReady=true;maybeStartExhibition();});
 map.on('load',()=>{exhibitionMapReady=true;mapStyle();api.startLookup()?.then(()=>{highlight();maybeStartExhibition();});maybeStartExhibition();});
 // A data load can briefly make map.loaded() false; retry once the map settles.
-map.on('idle',()=>{if(!map.getLayer('v2-key-points'))highlight();});
+map.on('idle',()=>{if(categoryRefreshPending||!map.getLayer('v2-key-points'))highlight();});
 if(exhibition)map.on('idle',()=>{exhibitionMapReady=true;maybeStartExhibition();});
 if(map.loaded()){mapStyle();highlight();maybeStartExhibition();}
 if(exhibition){

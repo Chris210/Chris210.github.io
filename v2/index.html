@@ -1029,6 +1029,31 @@
     }
   }
 </style>
+<style id="v2-map-category-switch-style">
+#v2-root #v2-home .v2-category-legend {display:flex;flex-wrap:wrap;gap:2px 10px;padding:3px 8px;}
+#v2-root #v2-home .v2-category-switch {
+ appearance:none;background:transparent;color:inherit;border:0;border-radius:8px;
+ font:inherit;line-height:1.3;text-align:start;cursor:pointer;min-height:44px;
+ padding:5px 4px;flex:1 1 128px;display:flex;align-items:center;gap:6px;
+}
+#v2-root #v2-home .v2-category-switch:focus-visible {outline:2px solid #F0047F;outline-offset:2px;}
+#v2-root #v2-home .v2-category-switch-label {flex:1;min-width:0;}
+#v2-root #v2-home .v2-category-switch[aria-checked="false"] .v2-category-dot {opacity:.45;}
+#v2-root #v2-home .v2-switch-track {
+ position:relative;flex:0 0 34px;width:34px;height:20px;box-sizing:border-box;
+ border-radius:999px;background:#77717e;border:1px solid rgba(128,128,128,.65);transition:background .15s ease;
+}
+#v2-root #v2-home .v2-switch-track::after {
+ content:'';position:absolute;top:2px;left:2px;width:14px;height:14px;
+ border-radius:50%;background:white;box-shadow:0 1px 3px #0003;transition:transform .15s ease;
+}
+#v2-root #v2-home .v2-category-switch[aria-checked="true"] .v2-switch-track::after {transform:translateX(14px);}
+#v2-root #v2-home .v2-category-switch[data-category="placement"][aria-checked="true"] .v2-switch-track {background:#F0047F;}
+#v2-root #v2-home .v2-category-switch[data-category="exchange"][aria-checked="true"] .v2-switch-track {background:#2D0153;border-color:#9474b1;}
+@media (prefers-reduced-motion:reduce) {
+ #v2-root #v2-home .v2-switch-track,#v2-root #v2-home .v2-switch-track::after {transition:none;}
+}
+</style>
 </head>
 <body>
   <div class="v2-metrics" aria-label="Featured partners showcase"><span><b>50</b> featured partners</span><span>Global creative network</span></div>
@@ -2750,7 +2775,8 @@
       console.error(message);
     };
     const noFeatureFilter = ['==', ['get', 'id'], '__sdca_no_feature__'];
-    // The categories are a visual key only. Keep every data point visible.
+    // Independent map visibility switches. Keep the worldwide directory intact.
+    const mapCategoryVisibility = {placement:true, exchange:true};
     let originalFilter = null;
     let hoverLayerReady = false;
     let selectionLayerReady = false;
@@ -2790,6 +2816,31 @@
       if (/\b(student )?placements?\b/.test(description)) return 'placement';
       if (/\bexchange (programme|program|partner|student|students)\b/.test(description)) return 'exchange';
       return 'other';
+    };
+    // Retain the existing purple academic/exchange map grouping, without
+    // changing the underlying relationship or its label in partner details.
+    const mapCategoryOf = fields => {
+      const category = categoryOf(fields || {});
+      return category === 'academic' ? 'exchange' : category;
+    };
+    const isMapFeatureVisible = feature => mapCategoryVisibility[mapCategoryOf(feature?.properties)] === true;
+    const visibleMasterFeatures = () => masterFeatures.filter(isMapFeatureVisible);
+    const setMapCategoryVisible = (category, visible) => {
+      if (!Object.hasOwn(mapCategoryVisibility, category)) return false;
+      const next = Boolean(visible);
+      if (mapCategoryVisibility[category] === next) return false;
+      mapCategoryVisibility[category] = next;
+      closePopup();
+      hoveredKey = null;
+      const canvas = map.getCanvas();
+      if (canvas) canvas.style.cursor = '';
+      for (const layer of ['sdca-hover-halo','sdca-hover-dot']) {
+        if (map.getLayer(layer)) map.setFilter(layer,noFeatureFilter);
+      }
+      map.getSource('sdca-hover-label-source')?.setData({type:'FeatureCollection',features:[]});
+      map.getSource(MASTER_SOURCE)?.setData({type:'FeatureCollection',features:visibleMasterFeatures()});
+      window.dispatchEvent(new CustomEvent('sdca-map-category-change',{detail:{...mapCategoryVisibility}}));
+      return true;
     };
     const academicLabel = () => ({en:'Academic collaboration','zh-CN':'学术合作','zh-TW':'學術合作',ar:'تعاون أكاديمي',hi:'शैक्षणिक सहयोग',ja:'学術連携'})[currentLanguage] || 'Academic collaboration';
     const searchCategoryName = fields => {
@@ -3150,7 +3201,7 @@
     const pointsNear = (point, radius) => {
       const box = [[point.x - radius, point.y - radius], [point.x + radius, point.y + radius]];
       const locationLayers = [POINT_LAYER];
-      const candidates = map.queryRenderedFeatures(box, { layers: locationLayers });
+      const candidates = map.queryRenderedFeatures(box, { layers: locationLayers }).filter(isMapFeatureVisible);
       const uniques = new Map();
       for (const feature of candidates) {
         if (feature.geometry?.type !== 'Point') continue;
@@ -3489,7 +3540,7 @@
             .map(f => ({...f, properties:{...f.properties, sdcaFeatured: featuredRankOf(f) !== -1}}));
           for (const feature of allPartners) addWorldFeature(feature);
           const source = map.getSource(MASTER_SOURCE);
-          if (source) source.setData({type:'FeatureCollection',features:masterFeatures});
+          if (source) source.setData({type:'FeatureCollection',features:visibleMasterFeatures()});
           if (worldLocations.size < 50) throw Error('Partner dataset too small');
           worldFeaturedState = 'ready';
         } catch (err) {
@@ -3684,7 +3735,7 @@
         'Academic Collaboration','#2D0153',
         '#F0047F'];
       map.setLayoutProperty(LEGACY_POINT_LAYER,'visibility','none');
-      map.addSource(MASTER_SOURCE,{type:'geojson',data:{type:'FeatureCollection',features:masterFeatures}});
+      map.addSource(MASTER_SOURCE,{type:'geojson',data:{type:'FeatureCollection',features:visibleMasterFeatures()}});
       // Featured locations are drawn by the gold-star layer; keep master
       // points queryable for nearby selection and the in-view directory.
       const ordinaryOpacity=['case',['==',['get','sdcaFeatured'],true],0,1];
@@ -3741,7 +3792,7 @@
         const overlayLayers=['v2-key-points','v2-key-clusters'].filter(id=>map.getLayer(id));
         if(overlayLayers.length&&map.queryRenderedFeatures(event.point,{layers:overlayLayers}).length){hover(null);map.getCanvas().style.cursor='pointer';return;}
         const points=map.queryRenderedFeatures(event.point,{layers:[POINT_LAYER]});
-        hover(points.find(f=>f.geometry?.type==='Point'&&f.properties?.sdcaFeatured!==true)||null);
+        hover(points.find(f=>f.geometry?.type==='Point'&&f.properties?.sdcaFeatured!==true&&isMapFeatureVisible(f))||null);
         if(!hoveredKey)map.getCanvas().style.cursor='';
       });
       map.on('movestart',()=>hover(null));
@@ -3768,6 +3819,11 @@
         return found?.normalizedAliases.map(alias => worldFeaturedMatches.get(alias)).find(Boolean) || null;
       },
       allFeatures: () => Array.from(worldLocations.values()),
+      mapFeatures: visibleMasterFeatures,
+      mapCategoryOf: feature => mapCategoryOf(feature?.properties),
+      isMapFeatureVisible,
+      getMapCategoryVisibility: () => ({...mapCategoryVisibility}),
+      setMapCategoryVisible,
       lastPartnerAdded: () => worldLastPartnerAdded,
       startLookup: () => startWorldFeaturedLookup(),
       status: () => worldFeaturedState,
@@ -3791,7 +3847,7 @@
 <script src="./v2-theme-discovery.js?v=partner-country-fallback-20261126"></script>
 <script src="./v2-case-studies.js?v=case-chooser-year-sort-1"></script>
 <script src="./v2-excellence.js?v=qs-priority-excellence-28"></script>
-<script src="./v2.js?v=student-placements-exchange-20261201b"></script>
+<script src="./v2.js?v=student-category-switches-20261201"></script>
 <script src="./v2-localise.js?v=student-placements-exchange-20261201b"></script>
 <script src="./v2-theme.js?v=cluster-prototype-20261126"></script>
 <script src="./v2-collaborate.js?v=records-footer-4"></script>
