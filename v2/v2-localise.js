@@ -65,6 +65,7 @@ const staticText={
  'Academic exchange':'academicExchange',
  'Programmes':'programmes',
  'Placement years':'placementYears',
+ 'Student exchange years':'exchangeYears',
  'Exchange years':'exchangeYears',
  'Location unavailable':'cityUnavailable',
  'No matching partners found.':'noMatches',
