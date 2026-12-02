@@ -9,13 +9,13 @@ const palettes={
  light:{
   land:'#F5F5F5',water:'#D0D0D0',park:'#E8E7E3',building:'#F0EAF5',
   background:'#0D0814',road:'#FFFFFF',boundary:'#C2C2C2',
-  label:'#363636',labelHalo:'#FFFFFF',muted:'#525E66',
+  label:'#292929',labelHalo:'#FFFFFF',muted:'#292929',
   atmosphere:{color:'#EAE0F5','high-color':'#3D2453','horizon-blend':0.045,'space-color':'#0D0814','star-intensity':0}
  },
  dark:{
   land:'#2B2137',water:'#171A30',park:'#29362F',building:'#36283D',
   background:'#110D18',road:'#52445C',boundary:'#776487',
-  label:'#F5EFFB',labelHalo:'#181020',muted:'#D3C5DD',
+  label:'#FFFFFF',labelHalo:'#181020',muted:'#FFFFFF',
   atmosphere:{color:'#231A32','high-color':'#1A1425','horizon-blend':0.025,'space-color':'#110D18','star-intensity':0}
  }
 };
@@ -89,8 +89,8 @@ function applyTheme(){
   // versus muted mulberry rose (derived from Loughborough's magenta).
   // Different hues AND marker rings distinguish categories without relying
   // on brightness alone. Original purple/pink are retained in light mode.
-  const exchangeColor=dark?'#6FA99E':'#2D0153';
-  const placementColor=dark?'#C77795':'#B70062';
+  const exchangeColor=dark?'#A8DACE':'#2D0153';
+  const placementColor=dark?'#E7A8C4':'#8A004B';
   const byGroup=['match',['get','group'],
     'Exchange Programme',exchangeColor,'Academic Collaboration',exchangeColor,placementColor];
   const byMarkerType=['match',['get','markerType'],
@@ -118,8 +118,8 @@ function applyTheme(){
   // Featured partners keep the same gold star in both colour themes.
   paint('v2-key-points','icon-emissive-strength',1);
   paint('v2-key-clusters','circle-color',byClusterMajority);
-  paint('v2-key-clusters','circle-stroke-color',dark?'#B9AABE':'#FFFFFF');
-  paint('v2-key-clusters','circle-stroke-width',dark?1.5:3);
+  paint('v2-key-clusters','circle-stroke-color',dark?'#FFFFFF':'#2D0153');
+  paint('v2-key-clusters','circle-stroke-width',dark?2:3);
   // Prototype-inspired tinted halo; mixed clusters retain their secondary hue.
   const clusterHalo=['case',
     ['all',['>', ['get','exchangeCount'],0],['<',['get','exchangeCount'],['get','point_count']]],
@@ -139,7 +139,7 @@ function applyTheme(){
   // including bright pink/lilac paint colours, unless it emits light.
   // Set emissive strength on every partner dot and its highlight/halo.
   // Daylight uses the original default (0) to preserve light-mode styling.
-  const emissive=dark?1:0;
+  const emissive=1;
   for(const id of [
     'sdca-master-points','sdca-hover-dot','sdca-hover-halo',
     'sdca-selected-ring','v2-key-clusters',
