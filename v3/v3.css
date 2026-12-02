@@ -73,12 +73,11 @@ body.v2-exhibition #v2-root #v2-tour-card h2{font:var(--ex-display)}
 }
 @media screen and (max-width:1023px){
 #v2-root #v2-home{inset:auto 0 0!important;width:100%!important;max-width:100%!important;height:calc(100dvh - 120px);max-height:calc(100dvh - 120px);border-radius:28px 28px 0 0;padding:8px 20px max(20px,env(safe-area-inset-bottom));overflow-y:auto}
-#v2-root #v2-home.v2-mobile-collapsed{height:min(470px,55dvh)!important;max-height:min(470px,55dvh)!important;padding:8px 20px 16px!important}
-#v2-root #v2-home.v2-mobile-collapsed>:not(#v2-mobile-drawer-toggle){display:revert!important}
-#v2-root #v2-home.v2-mobile-collapsed>:is(.v2-logo-line,h1,.v2-kicker,.v2-accolade,.v2-metrics,.v2-data-note,.v2-collaborate-trigger,.v2-tabs,.v2-tiles){display:none!important}
-#v2-root #v2-home.v2-mobile-collapsed>.v2-search-wrap{display:block!important}
-#v2-root #v2-home.v2-mobile-collapsed>#v3-mobile-actions{display:grid!important}
-#v2-root #v2-home.v2-mobile-collapsed>.v2-heading-row{display:flex!important}
+/* Closed mobile drawer: show only the handle and label, never reserve space for hidden content. */
+:root{--v2-mobile-drawer-peek:calc(64px + env(safe-area-inset-bottom,0px))}
+#v2-root #v2-home.v2-mobile-collapsed{height:var(--v2-mobile-drawer-peek)!important;min-height:0!important;max-height:var(--v2-mobile-drawer-peek)!important;padding:6px 16px calc(6px + env(safe-area-inset-bottom,0px))!important;overflow:hidden!important}
+#v2-root #v2-home.v2-mobile-collapsed>:not(#v2-mobile-drawer-toggle){display:none!important}
+#v2-root #v2-home.v2-mobile-collapsed>#v2-mobile-drawer-toggle{display:flex!important;align-items:center;justify-content:center;flex:0 0 44px;height:44px!important;min-height:44px!important;max-height:44px}
 #v2-root #v2-home .v2-tiles{grid-template-columns:repeat(3,minmax(0,1fr));flex-shrink:0;overflow:visible}
 #v2-root #v2-home .v2-logo-line{display:none}
 #v2-root #v2-mobile-drawer-toggle{display:block!important;min-height:24px!important;height:24px!important;margin:0 auto!important;width:100%;background:transparent!important;box-shadow:none}
@@ -93,7 +92,6 @@ body.v2-exhibition #v2-root #v2-tour-card h2{font:var(--ex-display)}
 #v2-root #v2-tour-card{width:calc(100vw - 32px);max-width:680px}
 }
 @media screen and (max-width:599px){
-#v2-root #v2-home.v2-mobile-collapsed{height:min(330px,52dvh)!important;max-height:min(330px,52dvh)!important;padding:6px 16px 12px!important}
 #v2-root #v2-home .v2-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
 #v2-root #v2-home .v2-heading-row{margin:12px 0 8px}
 #v2-root #v2-home .v2-heading-row h2{font-size:20px}
@@ -119,7 +117,6 @@ body:not(.v2-exhibition) #v2-root #v2-tour-card{left:50%;right:auto;transform:tr
 }
 @media screen and (max-width:1023px){
 #v2-root #v2-home.v2-mobile-collapsed .v2-overline,#v2-root #v2-home.v2-mobile-collapsed .v2-subtitle,#v2-root #v2-home.v2-mobile-collapsed .v3-mobile-exhibition{display:none!important}
-#v2-root #v2-home.v2-mobile-collapsed .v2-category-legend{display:flex!important}
 #v2-root #v2-home .v3-mobile-exhibition{display:block;text-align:center;padding:12px}
 #v2-root #v2-directory{transform:none;height:auto}
 }
