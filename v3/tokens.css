@@ -1,0 +1,13 @@
+/* Figma foundations: V3 only */
+:root{
+--purple-950:#1A0F24;--purple-900:#21162B;--purple-700:#2D0153;--purple-500:#5B2A86;--purple-100:#EEE8F5;--purple-50:#F7F4FA;
+--magenta-700:#9A0052;--magenta-600:#B70062;--magenta-500:#D1006F;--magenta-100:#FCE7F1;--gold-500:#FFBD00;--gold-100:#FFF4CC;
+--label:#1D1D1F;--secondary:#6E6E73;--tertiary:#86868B;--quaternary:#AEAEB2;--separator:#D2D2D7;--fill:#E8E8ED;--fill-subtle:#F5F5F7;--white:#FFF;--location-blue:#0071E3;
+--panel:rgba(255,255,255,.94);--pill:rgba(255,255,255,.84);--dark-glass:rgba(26,15,36,.86);--scrim:rgba(26,15,36,.45);--glass-border:rgba(255,255,255,.7);--glass-filter:blur(40px) saturate(180%);
+--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,system-ui,sans-serif;
+--s2:2px;--s4:4px;--s6:6px;--s8:8px;--s12:12px;--s16:16px;--s20:20px;--s24:24px;--s32:32px;--s40:40px;--s48:48px;--s64:64px;
+--r-xs:6px;--r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;--r-full:999px;
+--e1:0 1px 2px rgba(33,22,43,.06),0 4px 12px rgba(33,22,43,.06);--e2:0 2px 6px rgba(33,22,43,.06),0 12px 32px rgba(33,22,43,.12);--e3:0 4px 12px rgba(33,22,43,.08),0 32px 80px rgba(33,22,43,.28);
+--motion:450ms cubic-bezier(.32,.72,0,1);--press:160ms ease-out;
+--display:700 48px/52px var(--font);--title1:700 34px/40px var(--font);--title2:700 28px/34px var(--font);--title3:600 22px/28px var(--font);--headline:600 17px/22px var(--font);--body:400 17px/25px var(--font);--callout:400 15px/20px var(--font);--subhead:400 13px/18px var(--font);--caption:500 12px/16px var(--font);--ex-display:700 72px/76px var(--font);--ex-title:700 44px/50px var(--font);--ex-body:400 28px/38px var(--font);
+}
