@@ -190,8 +190,9 @@ mobileDrawerToggle.append(mobileDrawerLabel);
 home.prepend(mobileDrawerToggle);
 const mobileActions=element('div');mobileActions.id='v3-mobile-actions';
 const mobileTour=element('button','','▶ Take the tour');mobileTour.type='button';mobileTour.onclick=()=>startTour();
-const mobileAll=element('button','','☷ All 50');mobileAll.type='button';mobileAll.onclick=()=>document.getElementById('v2-all-partners')?.click()||directory();
+const mobileAll=element('button','','☷ All 50');mobileAll.type='button';mobileAll.onclick=openDirectory;
 mobileActions.append(mobileTour,mobileAll);home.querySelector('.v2-search-wrap')?.after(mobileActions);
+for(const type of ['placement','exchange']){const label=$('v2-switch-'+type+'-label');if(label){const count=element('span','v3-count');count.id='v3-'+type+'-count';label.append(count);}}
 const mobileExhibition=element('a','v3-mobile-exhibition','Exhibition mode ↗');mobileExhibition.href=exhibitionEntry.href;home.append(mobileExhibition);
 let touchStart=null;mobileDrawerToggle.addEventListener('touchstart',e=>{touchStart=e.changedTouches[0].clientY},{passive:true});mobileDrawerToggle.addEventListener('touchend',e=>{if(touchStart===null)return;const dy=e.changedTouches[0].clientY-touchStart;touchStart=null;if(Math.abs(dy)>35){e.preventDefault();setMobileDrawerOpen(dy<0);}},{passive:false});
 function setMobileDrawerOpen(isOpen){
@@ -846,7 +847,7 @@ function renderCounts(){
  const all=api.allFeatures(),points=all.filter(located);
  const exchange=points.filter(f=>String(f.properties?.group||'').toLowerCase().includes('exchange')).length;
  const placements=points.filter(f=>String(f.properties?.group||'').toLowerCase().includes('placement')).length;
- $('v2-placement-count').textContent=placements.toLocaleString('en-GB');
+ $('v2-placement-count').textContent=placements.toLocaleString('en-GB');if($('v3-placement-count'))$('v3-placement-count').textContent=placements.toLocaleString('en-GB')+' placement hosts';if($('v3-exchange-count'))$('v3-exchange-count').textContent=exchange.toLocaleString('en-GB')+' exchange partners';
  $('v2-exchange-count').textContent=exchange.toLocaleString('en-GB');
  $('v2-search').placeholder='Search all '+all.length.toLocaleString('en-GB')+' partners and places';
  const added=api.lastPartnerAdded?.();
@@ -1065,7 +1066,7 @@ $('language-select')?.addEventListener('change',()=>{
 });
 $('v2-search').addEventListener('input',search);$('v2-search').addEventListener('focus',search);document.addEventListener('keydown',e=>{if(e.key==='/'&&mode==='home'&&!['INPUT','TEXTAREA','SELECT'].includes(document.activeElement.tagName)){e.preventDefault();$('v2-search').focus();}});
 $('v2-search').addEventListener('keydown',e=>{if(e.key==='Enter')$('v2-search-results').querySelector('button:not([disabled])')?.click();});
-$('v2-start-tour').onclick=startTour;$('v2-exit-tour').onclick=overview;
+$('v2-start-tour').onclick=()=>startTour();$('v2-exit-tour').onclick=overview;
 $('v2-tour-pause').onclick=()=>playing?pauseTour():playTour();
 $('v2-tour-prev').onclick=()=>stepTour(-1);$('v2-tour-next-btn').onclick=()=>stepTour(1);
 document.addEventListener('keydown',e=>{
