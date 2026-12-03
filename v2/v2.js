@@ -106,7 +106,7 @@ root.innerHTML=root.innerHTML.replace(/QS World University Rankings by Subject 2
 if(!homeTop50)root.innerHTML=root.innerHTML.replace(/Top 50 in the world for Art and Design/g,artClaim);
 document.body.appendChild(root);
 const exhibitionEntry=element('a','v2-exhibition-entry','Exhibition mode ↗');
-exhibitionEntry.href='?mode=tv'; homeEntry();
+exhibitionEntry.href='/v2/TV/'; homeEntry();
 function homeEntry(){document.getElementById('v2-start-tour').after(exhibitionEntry);}
 const exhibitionInfo=element('div','v2-exhibition-info');
 exhibitionInfo.id='v2-exhibition-info';
