@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Loughborough Global Creative Network | Exhibition Mode</title>
+  <script>
+    const destination = new URL('/v2/', location.origin);
+    destination.search = location.search;
+    destination.searchParams.set('mode', 'tv');
+    destination.hash = location.hash;
+    location.replace(destination.href);
+  </script>
+  <meta http-equiv="refresh" content="0; url=/v2/?mode=tv">
+</head>
+<body>
+  <p><a href="/v2/?mode=tv">Open Exhibition Mode</a></p>
+</body>
+</html>
