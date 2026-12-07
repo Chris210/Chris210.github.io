@@ -9,7 +9,7 @@ const exhibitionRequested=['tv','exhibition'].includes(new URLSearchParams(locat
 let exhibition=exhibitionRequested;
 let exhibitionReady=false, exhibitionStarted=false, exhibitionMapReady=map.isStyleLoaded()===true;
 const exhibitionHome='https://chris210.github.io/v2/';
-const groups=[{id:'academic',title:'Universities',tab:'Universities'},{id:'design',title:'Design studios',tab:'Design studios'},{id:'employers',title:'Student placement hosts',tab:'Placement hosts'}];
+const groups=[{id:'academic',title:'Universities',tab:'Universities'},{id:'design',title:'Design studios',tab:'Design studios'},{id:'employers',title:'Student placement hosts',tab:'Placements'}];
 const featured=api.featured;
 const ordered=window.SDCA_V2_REPUTATION?.sort(featured,item=>api.findFeature(item),window.SDCA_V2_REPUTATION.visitorCountry())||featured.slice();
 // One editorial order follows the visitor's country, without changing the featured 50.
