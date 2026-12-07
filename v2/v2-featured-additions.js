@@ -1,7 +1,7 @@
 /* V2-only academically evidenced additions; not an amendment to the V1 exchange database. */
 window.SDCA_V2_ADDITIONAL_PARTNERS = {
   "schema_version": 1,
-  "generated": "2026-11-26",
+  "generated": "2026-12-07",
   "review_required_when_relationship_status_changes": true,
   "features": [
     {
@@ -445,6 +445,69 @@ window.SDCA_V2_ADDITIONAL_PARTNERS = {
         "research_note": "Leon Spiecker also reports an Everydesign internship and identifies Andres Urena as mentor. Urena founded Elefant Design, a subscription-based LUSEP tenant, but the corporate identity and workplace of Everydesign are not conclusively established. Do not assign Elefant's address or the unrelated Welsh EveryDesign website without direct evidence.",
         "supplementary_source": "https://de.linkedin.com/in/leon-spiecker-7bb1b721a",
         "potential_location_source": "https://www.lusep.co.uk/tenant-directory"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20016,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          153.02749,
+          -27.47782
+        ]
+      },
+      "properties": {
+        "name": "Queensland University of Technology (QUT)",
+        "group": "Exchange Programme",
+        "visible": "Yes",
+        "color": "#2D0153",
+        "description": "The School documents an inbound exchange from QUT by Industrial Design – International student Alice Barker in December 2025. This is evidence of an inbound exchange, not confirmation of a current outbound agreement.",
+        "city": "Brisbane",
+        "country": "Australia",
+        "country_name": "Australia",
+        "latitude": -27.47782,
+        "longitude": 153.02749,
+        "verification_source": "https://www.lboro.ac.uk/schools/design-creative-arts/whats-happening/news/2025/queenslandtoloughboroughalicebarkersexchangeexperience/",
+        "source_class": "Loughborough first-party SDCA student evidence; V2 addition",
+        "url": "https://www.qut.edu.au/",
+        "relationship_scope": "Documented inbound student exchange; outbound availability not asserted",
+        "relationship_years_display": "2025",
+        "address_verified": "Gardens Point campus, 2 George Street, Brisbane QLD 4000, Australia",
+        "coordinate_accuracy": "University campus reference, not student-specific location",
+        "location_source": "https://www.teqsa.gov.au/provider/queensland-university-technology",
+        "coordinate_source": "https://openhousemagazine.net/biz/qut-gardens-point-campus-brisbane"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": 20017,
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          0,
+          0
+        ]
+      },
+      "properties": {
+        "name": "John Alexander Skelton",
+        "group": "Student Placement",
+        "visible": "Yes",
+        "color": "#F0047F",
+        "description": "Textile Design student Alice Burnhope reports working with the menswear designer during her placement year in London. Exact studio location not established.",
+        "city": "London",
+        "country": "United Kingdom",
+        "country_name": "United Kingdom",
+        "latitude": 0,
+        "longitude": 0,
+        "verification_source": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/alice-burnhope/",
+        "source_class": "Loughborough first-party SDCA student evidence; V2 addition",
+        "url": "",
+        "coordinate_accuracy": "Unlocated; (0,0) search-only sentinel, not a map point",
+        "relationship_scope": "Documented SDCA student placement",
+        "relationship_years_display": "Dates not specified",
+        "programmes": "Textile Design BA",
+        "location_source": "https://sarabandefoundation.org/blogs/artist/john-alexander-skelton"
       }
     }
   ]
