@@ -233,7 +233,7 @@ function view(name){
 function tabs(){
  const container=home.querySelector('.v2-tabs');container.replaceChildren();
  groups.forEach(g=>{
-  const n=featured.filter(i=>i.group===g.id).length,button=element('button','',g.tab+' '+n);
+  const n=featured.filter(i=>i.group===g.id).length,button=element('button','',(g.id==='employers'?'Industry':g.tab)+' '+n);
   button.type='button';button.setAttribute('role','tab');button.setAttribute('aria-selected',g.id===tab?'true':'false');
   button.addEventListener('click',()=>{tab=g.id;tabs();tiles();});container.append(button);
  });
