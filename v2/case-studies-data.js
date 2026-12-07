@@ -1513,13 +1513,14 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "title": "Alice Burnhope: menswear design placement",
           "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/alice-burnhope/",
           "kind": "placement",
-          "year": "Dates not specified",
+          "year": "2019",
           "priority": "P1",
           "relationship": "Direct SDCA placement-year student evidence",
-          "summary": "Textile Design student worked with the menswear designer during her London placement year.",
+          "summary": "In July 2019, Textile Design student Alice Burnhope interned at the menswear designer's Soho studio, learning pattern cutting, fabric dyeing, garment repair and construction.",
           "source_image_present": true,
           "source_image_description": "student portrait",
-          "source_image_reviewed": "2026-12-07"
+          "source_image_reviewed": "2026-12-07",
+          "supplementary_school_source": "https://artshow.lboro.ac.uk/students/alice-burnhope/"
         }
       ]
     },
