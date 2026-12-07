@@ -153,8 +153,8 @@ function translateString(str,element){
  if((match=/^Take the tour: (\d+) featured partners$/.exec(value)))return t('takeTour',{count:number(Number(match[1]))});
  if((match=/^(\d+) featured partners$/.exec(value)))return t('featuredCount',{count:number(Number(match[1]))});
  if((match=/^(\d+) (?:student )?placement hosts$/.exec(value)))return t('hosts',{count:number(Number(match[1]))});
- if((match=/^(Employers|Placement hosts|Studios|Design studios|Universities) (\d+)$/.exec(value)))
-   return t({Employers:'employers','Placement hosts':'employers',Studios:'studios','Design studios':'studios',Universities:'universities'}[match[1]])+' '+number(Number(match[2]));
+ if((match=/^(Employers|Placement hosts|Placements|Studios|Design studios|Universities) (\d+)$/.exec(value)))
+   return t({Employers:'employers','Placement hosts':'employers',Placements:'employers',Studios:'studios','Design studios':'studios',Universities:'universities'}[match[1]])+' '+number(Number(match[2]));
  if((match=/^(Global employers|Student placement hosts|Design studios|Universities) · (\d+)$/.exec(value)))
    return t({'Global employers':'employers','Student placement hosts':'employers','Design studios':'studios','Universities':'universities'}[match[1]])+' · '+number(Number(match[2]));
  if((match=/^Featured partner (\d+) of (\d+)(?: ·)?$/.exec(value)))
