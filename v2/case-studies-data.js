@@ -1,8 +1,8 @@
 /* Curator-reviewed V2 evidence. Original master partner directory and V1 remain unchanged. */
 window.SDCA_V2_CASE_STUDY_DATA = {
   "schema_version": 1,
-  "generated": "2026-11-25",
-  "source": "CHRIS - GE Map curated case studies + 2026-11-20 source-documented V2 academic partner additions; canonical 1515-feature master remains unchanged; 2026-11-25 SDCA student placement and internship additions",
+  "generated": "2026-12-07",
+  "source": "CHRIS - GE Map curated case studies + 2026-11-20 source-documented V2 academic partner additions; canonical 1515-feature master remains unchanged; 2026-11-25 SDCA student placement and internship additions; 2026-12-07 SDCA school-site placement and exchange evidence and source image audit",
   "matching": "Exact normalized names, curated aliases, optional feature IDs; no fuzzy matching",
   "partners": [
     {
@@ -150,7 +150,10 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "year": "2026",
           "priority": "P0",
           "relationship": "Direct academic-creative collaboration",
-          "summary": "Loughborough says its 2026 Scintilla exhibition combined work and activities with Joshibi; annual two-way exchange and 11 years of exhibitions reported."
+          "summary": "Loughborough says its 2026 Scintilla exhibition combined work and activities with Joshibi; annual two-way exchange and 11 years of exhibitions reported.",
+          "source_image_present": true,
+          "source_image_description": "exhibition, creative work and workshop photographs",
+          "source_image_reviewed": "2026-12-07"
         },
         {
           "id": "GCN-CS-002",
@@ -180,7 +183,23 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "year": "Undated alumni profile",
           "priority": "P0",
           "relationship": "Fine Art academic exchange",
-          "summary": "Fine Art alumna Csilla Budai described studying Media Art and Design at Joshibi and experimenting with AR/VR tools and digital fabrication."
+          "summary": "Fine Art alumna Csilla Budai described studying Media Art and Design at Joshibi and experimenting with AR/VR tools and digital fabrication.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        },
+        {
+          "id": "GCN-CS-096",
+          "title": "Imogen Pask: graphic design exchange in Japan",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/imogen-pask/",
+          "kind": "exchange",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA student exchange evidence",
+          "summary": "Graphic Design student studied graphic design, illustration and photography at Joshibi's Sagamihara campus.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -311,7 +330,10 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "year": "2025",
           "priority": "P0",
           "relationship": "Documented student exchange experience",
-          "summary": "Loughborough SDCA reports Naomi Vladuceanu spent a year studying at Shibaura Institute of Technology, reflecting on Japanese design principles."
+          "summary": "Loughborough SDCA reports Naomi Vladuceanu spent a year studying at Shibaura Institute of Technology, reflecting on Japanese design principles.",
+          "source_image_present": true,
+          "source_image_description": "exchange student and fellow students in Japan",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -354,8 +376,13 @@ window.SDCA_V2_CASE_STUDY_DATA = {
     },
     {
       "name": "DCA",
-      "aliases": [],
-      "featureIds": [],
+      "aliases": [
+        "DCA Design International"
+      ],
+      "featureIds": [
+        77,
+        1277
+      ],
       "cases": [
         {
           "id": "GCN-CS-016",
@@ -376,6 +403,19 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "priority": "P0",
           "relationship": "Partner-set design education project",
           "summary": "SDCA 2025 portfolio records a DCA × Nestlé live project addressing adolescent nutrition access using a portable educational hub."
+        },
+        {
+          "id": "GCN-CS-095",
+          "title": "Harry Rigler: industrial design internship",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/harry-rigler/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Industrial Design student undertook a 12-month internship contributing to live client projects, sketching, CAD and visualisation, and secured a graduate job.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -469,8 +509,12 @@ window.SDCA_V2_CASE_STUDY_DATA = {
     },
     {
       "name": "PriestmanGoode",
-      "aliases": [],
-      "featureIds": [],
+      "aliases": [
+        "Priestman Goode"
+      ],
+      "featureIds": [
+        253
+      ],
       "cases": [
         {
           "id": "GCN-CS-024",
@@ -481,6 +525,19 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "priority": "P1",
           "relationship": "Student industry placement",
           "summary": "Student showcase describes a placement at PriestmanGoode contributing across cabin interiors, wayfinding, branding and onboard services for an airline client."
+        },
+        {
+          "id": "GCN-CS-088",
+          "title": "Alice Burnhope: transport and interior design placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/alice-burnhope/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Textile Design student worked at the transportation and interior design consultancy during her London placement year.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -567,7 +624,11 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "year": "2020 profile",
           "priority": "P1",
           "relationship": "Student industry placement",
-          "summary": "Student portfolio describes design work undertaken at IBM and an IBM Hursley hackathon win."
+          "summary": "Student portfolio describes design work undertaken at IBM and an IBM Hursley hackathon win.",
+          "supplementary_school_source": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/arnaud-gillard/",
+          "source_image_present": true,
+          "source_image_description": "student portrait on supplementary school profile",
+          "source_image_reviewed": "2026-12-07"
         },
         {
           "id": "GCN-CS-057",
@@ -578,6 +639,19 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "priority": "P1",
           "relationship": "Student industry placement",
           "summary": "Charles Elson documented work as a UX designer at IBM iX designing and developing a new online presence for a publishing-company client."
+        },
+        {
+          "id": "GCN-CS-094",
+          "title": "Roshan Zavery: UX/UI design placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/roshan-zavery/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Industrial Design student completed a UX/UI design placement at IBM and received a permanent job offer after graduation.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -722,7 +796,10 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "year": "Undated alumni profile",
           "priority": "P0",
           "relationship": "Graphic Design academic exchange",
-          "summary": "Graphic Design alumna Aysha Lilani described two semesters of Communication Design at Hochschule RheinMain involving practical work for local clients."
+          "summary": "Graphic Design alumna Aysha Lilani described two semesters of Communication Design at Hochschule RheinMain involving practical work for local clients.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -780,7 +857,10 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "year": "Undated alumni profile",
           "priority": "P0",
           "relationship": "Student industry placement",
-          "summary": "Antoine Graham described researching, prototyping, testing and benchmarking international consumer power tools during his placement with Bosch Lawn and Garden."
+          "summary": "Antoine Graham described researching, prototyping, testing and benchmarking international consumer power tools during his placement with Bosch Lawn and Garden.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     },
@@ -813,12 +893,15 @@ window.SDCA_V2_CASE_STUDY_DATA = {
         {
           "id": "GCN-CS-048",
           "title": "Libby Feller: graphic design placement at PUMA",
-          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/libby-feller/section2/",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/libby-feller/",
           "kind": "placement",
           "year": "2024 profile",
           "priority": "P0",
           "relationship": "Student industry placement",
-          "summary": "Libby Feller described a paid graphic-design internship at PUMA in Germany supporting apparel graphics, market research and seasonal design packs."
+          "summary": "Libby Feller described a paid graphic-design internship at PUMA in Germany supporting apparel graphics, market research and seasonal design packs.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         },
         {
           "id": "GCN-CS-049",
@@ -1251,6 +1334,258 @@ window.SDCA_V2_CASE_STUDY_DATA = {
           "priority": "P1",
           "relationship": "Student design internship",
           "summary": "Graphic Design BA (Hons) student Rebecca Harvey completed an internship with a subscription-based design service alongside her studies."
+        }
+      ]
+    },
+    {
+      "name": "Queensland University of Technology (QUT)",
+      "aliases": [
+        "Queensland University of Technology",
+        "QUT"
+      ],
+      "featureIds": [
+        20016
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-082",
+          "title": "Alice Barker: inbound exchange from QUT",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/whats-happening/news/2025/queenslandtoloughboroughalicebarkersexchangeexperience/",
+          "kind": "exchange",
+          "year": "2025",
+          "priority": "P1",
+          "relationship": "Direct SDCA student exchange evidence",
+          "summary": "Industrial Design – International student from QUT joined Loughborough for exchange, explored digital fabrication and expanded her design and sporting experiences.",
+          "source_image_present": true,
+          "source_image_description": "exchange activity and student photographs",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Wonder Works",
+      "aliases": [],
+      "featureIds": [
+        348
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-083",
+          "title": "Eddie Carrington: live-event technical design placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/whats-happening/news/2023/product-design-student-gives-placement-insight/",
+          "kind": "placement",
+          "year": "2023",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Product Design and Technology student worked as a junior CAD designer on prototype panels, theatre system layouts and bespoke enclosures.",
+          "source_image_present": true,
+          "source_image_description": "article image; subject not specified",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Met Office",
+      "aliases": [
+        "The Met Office"
+      ],
+      "featureIds": [
+        201
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-084",
+          "title": "Emma Lawrence: design and content placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/emma-lawrence/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Graphic Design student contributed to weather-book promotion and climate communication infographics in the Content Team.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Me:Mo",
+      "aliases": [],
+      "featureIds": [
+        830
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-085",
+          "title": "Libby Feller: graphic design placement at Me:Mo",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/libby-feller/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Graphic Design student created social media content, newsletters, short videos and reels for the food marketing agency.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Suzie Turner Couture",
+      "aliases": [
+        "Suzie Turner"
+      ],
+      "featureIds": [
+        1052,
+        1051
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-086",
+          "title": "Abbey Hobbs: couture embroidery internship",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/abbey-hobbs/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Textile Design student hand-sewed and beaded couture bridal and evening dresses as an embroidery and embellishment intern.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Debenhams",
+      "aliases": [],
+      "featureIds": [
+        535
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-087",
+          "title": "Abbey Hobbs: womenswear and visual merchandising experience",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/abbey-hobbs/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "During her placement year, the Textile Design student worked in womenswear retail, helping create product displays and fixtures.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Anne Kyyro Quin",
+      "aliases": [
+        "Anne Kyyro Quinn"
+      ],
+      "featureIds": [
+        403
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-089",
+          "title": "Alice Burnhope: fabrication and design placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/alice-burnhope/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Textile Design student worked at the fabrication and design consultancy during her London placement year.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "John Alexander Skelton",
+      "aliases": [],
+      "featureIds": [
+        20017
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-090",
+          "title": "Alice Burnhope: menswear design placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/alice-burnhope/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Textile Design student worked with the menswear designer during her London placement year.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Team Consulting",
+      "aliases": [],
+      "featureIds": [
+        310
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-091",
+          "title": "Eleanor Bell: industrial design placement and Tympa Health",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/eleanor-bell/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Industrial Design student contributed to the Tympa Health System redesign, foam mock-ups, packaging, product imagery and instructions; the project received a UX Design Award.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "Avon Protection",
+      "aliases": [],
+      "featureIds": [
+        25
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-092",
+          "title": "Dominic Leatherland: student design engineering placement",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/dominic-leatherland/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Product Design and Technology student worked in product development, CAD, prototype testing, manufacturing design and 3D printing.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "name": "TWO-O",
+      "aliases": [],
+      "featureIds": [
+        321
+      ],
+      "cases": [
+        {
+          "id": "GCN-CS-093",
+          "title": "Greg Saul: Amsterdam design internship",
+          "url": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/greg-saul/",
+          "kind": "placement",
+          "year": "Dates not specified",
+          "priority": "P1",
+          "relationship": "Direct SDCA placement-year student evidence",
+          "summary": "Product Design and Technology student worked on interiors, furniture, exhibitions and civil engineering projects and became lead designer after four months of a 12-month placement.",
+          "source_image_present": true,
+          "source_image_description": "student portrait",
+          "source_image_reviewed": "2026-12-07"
         }
       ]
     }
