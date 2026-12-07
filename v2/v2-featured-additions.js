@@ -485,8 +485,8 @@ window.SDCA_V2_ADDITIONAL_PARTNERS = {
       "geometry": {
         "type": "Point",
         "coordinates": [
-          0,
-          0
+          -0.137006,
+          51.514582
         ]
       },
       "properties": {
@@ -494,20 +494,24 @@ window.SDCA_V2_ADDITIONAL_PARTNERS = {
         "group": "Student Placement",
         "visible": "Yes",
         "color": "#F0047F",
-        "description": "Textile Design student Alice Burnhope reports working with the menswear designer during her placement year in London. Exact studio location not established.",
+        "description": "Textile Design student Alice Burnhope completed a studio internship with the menswear designer in Soho in July 2019, learning pattern cutting, fabric dyeing, garment repair and construction. The mapped Poland Street location represents the historical studio, not the current address.",
         "city": "London",
         "country": "United Kingdom",
         "country_name": "United Kingdom",
-        "latitude": 0,
-        "longitude": 0,
+        "latitude": 51.514582,
+        "longitude": -0.137006,
         "verification_source": "https://www.lboro.ac.uk/schools/design-creative-arts/study/undergraduate/our-students/alice-burnhope/",
         "source_class": "Loughborough first-party SDCA student evidence; V2 addition",
         "url": "",
-        "coordinate_accuracy": "Unlocated; (0,0) search-only sentinel, not a map point",
+        "coordinate_accuracy": "Approximate street-level reference; exact building number not verified; not current studio address",
         "relationship_scope": "Documented SDCA student placement",
-        "relationship_years_display": "Dates not specified",
+        "relationship_years_display": "July 2019",
         "programmes": "Textile Design BA",
-        "location_source": "https://sarabandefoundation.org/blogs/artist/john-alexander-skelton"
+        "location_source": "https://www.anothermag.com/fashion-beauty/13818/john-alexander-skelton-crypt-show-collection-xii-interview",
+        "address_verified": "Poland Street, Soho, London, United Kingdom (historical studio; street-level reference)",
+        "placement_years_display": "July 2019",
+        "coordinate_source": "https://www.streetlist.co.uk/wf/w1f/w1f-8/poland-street",
+        "supplementary_source": "https://artshow.lboro.ac.uk/students/alice-burnhope/"
       }
     }
   ]
