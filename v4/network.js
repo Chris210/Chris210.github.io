@@ -429,7 +429,7 @@ function drawSpotlight(i){
  // Evidence is the primary next action: keep it visible before longer metadata.
  const relatedWork=window.SDCA_V2_CASE_STUDIES?.createLink(feature,i,'v2-spot-link gcn-case-action');
  renderStory(feature,i);
- if(relatedWork)spot.append(relatedWork);
+ if(relatedWork&&evidence(feature,i).cases.length===1)spot.append(relatedWork);
  if(partnerThemes)spot.append(partnerThemes);
  const info=element('details','more');
  info.append(element('summary','',word(3)),grid);
@@ -479,13 +479,13 @@ function flyTo(i,touring=false){
  try{
    map.flyTo({
      center:f.geometry.coordinates,
-     zoom:touring?(exhibition?5.2:(i.group==='employers'?10.5:8.5)):11.5,
+     zoom:touring?(exhibition?5.2:route.length===5?2.65:5):9,
      bearing:0,pitch:0,
      duration:window.matchMedia('(prefers-reduced-motion: reduce)').matches?0:(touring?TOUR_TRAVEL_MS:SPOTLIGHT_TRAVEL_MS),
      easing:CINEMATIC_EASE,
      essential:false,
      padding:touring?
-       (exhibition&&window.innerWidth>680?{left:Math.round(window.innerWidth*.44),right:30,top:80,bottom:75}:window.innerWidth>680?{left:180,right:0,top:0,bottom:0}:{left:0,right:0,top:0,bottom:145}):
+       (exhibition&&window.innerWidth>680?{left:Math.round(window.innerWidth*.44),right:30,top:80,bottom:75}:window.innerWidth>680?{left:Math.min(590,Math.floor(innerWidth*.55)),right:0,top:0,bottom:0}:{left:0,right:0,top:64,bottom:Math.round(innerHeight*.54)}):
        (window.innerWidth>680?
          {left:45,right:Math.ceil(spot.getBoundingClientRect().width+Math.max(0,window.innerWidth-spot.getBoundingClientRect().right)+25),top:45,bottom:45}:
          {left:20,right:20,top:24,bottom:Math.ceil(window.innerHeight-spot.getBoundingClientRect().top+15)})
@@ -493,7 +493,7 @@ function flyTo(i,touring=false){
    return true;
  }catch(e){console.warn('Map camera could not move',e);return false;}
 }
-function openPartner(i,skip=false){rememberView();activeSpotlightItem=i;stopTimer();clearTourArrival();clearTourMarker();tourPhase='idle';drawSpotlight(i);view('spotlight');showSelectedPartnerMarker(i);if(!skip)flyTo(i);drawExhibitionConnection(find(i));spot.scrollTop=0;spot.querySelector('button')?.focus({preventScroll:true});}
+function openPartner(i,skip=false){rememberView();activeSpotlightItem=i;stopTimer();clearTourArrival();clearTourMarker();tourPhase='idle';drawSpotlight(i);view('spotlight');showSelectedPartnerMarker(i);if(!skip)flyTo(i);drawExhibitionConnection(find(i));spot.scrollTop=0;spot.querySelector('.v2-icon-btn')?.focus({preventScroll:true});}
 function renderCountdown(){
  if(exhibition)exhibitionPause.textContent=playing?'Pause':'Resume';
  const seconds=$('v2-tour-countdown-seconds');
@@ -604,9 +604,10 @@ function playTour(){
 }
 function tourScreen(){
  const item=route[tourIndex],f=find(item),p=f?.properties||{};
+ performance.mark('gcn-tour-stop');
  if(exhibition){
   const evidence=window.SDCA_V2_CASE_STUDIES?.findPartner(f,item)?.cases?.[0];
-  exhibitionStory.textContent=evidence?.summary||'';
+  exhibitionStory.textContent=evidence?summary(evidence):'';
   exhibitionStory.hidden=!evidence?.summary;
   if(evidence?.summary)exhibitionStory.setAttribute('lang','en');
  }
@@ -617,7 +618,7 @@ function tourScreen(){
  $('v2-tour-desc').textContent=String(window.SDCA_V2_ACTIVITY?.forFeature(f)||localDescription||field(p,'description','summary')||'Featured connection with the School of Design and Creative Arts.').slice(0,370);
  const currentStory=story(item);
  if(currentStory&&!exhibition){
-  $('v2-tour-desc').textContent=currentStory.summary;
+  $('v2-tour-desc').textContent=summary(currentStory);
   $('v2-tour-desc').lang='en';
  }
  $('v2-tour-card').scrollTop=0;
@@ -648,7 +649,7 @@ function tourScreen(){
   }
  }
  const yearsRow=$('v2-tour-relationship');
- yearsRow.hidden=exhibition&&!Boolean(p.relationship_years_display||years(p));
+ yearsRow.hidden=!Boolean(p.relationship_years_display||years(p));
  yearsRow.replaceChildren(element('span','v2-tour-meta-label',p.group==='Academic Collaboration'?'Activity':p.group==='Exchange Programme'?'Student exchange years':'Placement years'),
   element('strong','v2-tour-meta-value',p.relationship_years_display||years(p)||'Years not recorded'));
  const badge=$('v2-tour-card').querySelector('.v2-badge-text');
@@ -777,7 +778,7 @@ function showTourMarker(item){
 // A great-circle line visually connects each destination with Loughborough.
 function drawExhibitionConnection(feature){
  if(!map){paintAtlas(feature);return;}
- if(!located(feature)||!exhibitionMapReady)return;
+ if(!located(feature)||!exhibitionMapReady){clearRoute();return;}
  const start=[-1.2284,52.7653],end=feature.geometry.coordinates;
  const rad=Math.PI/180,vec=p=>[Math.cos(p[1]*rad)*Math.cos(p[0]*rad),Math.cos(p[1]*rad)*Math.sin(p[0]*rad),Math.sin(p[1]*rad)];
  const a=vec(start),b=vec(end),omega=Math.acos(Math.max(-1,Math.min(1,a.reduce((sum,v,i)=>sum+v*b[i],0))));
@@ -1143,15 +1144,17 @@ choose.onclick=()=>{
  modal.showModal();
 };
 function launch(n){
+ performance.mark('gcn-tour-start');
  const stops=paths[n]?.map(k=>cases.get(k)).filter(Boolean)||ordered.filter(i=>located(find(i)));
  if(!stops.length)return;
  route=stops;
- TOUR_DWELL_MS=paths[n]?(n?10000:11800):11500;
+ TOUR_DWELL_MS=(paths[n]?(n?10000:11800):11500)+(!map||reduce.matches?TOUR_TRAVEL_MS:0);
  rememberView();clearRoute();
  if(map)map.jumpTo({center:homeCoords,zoom:2,padding:{top:0,right:0,bottom:0,left:0}});
  startTour();
 }
 function finish(){
+ performance.mark('gcn-tour-complete');
  stopTimer();clearTourArrival();clearTourMarker();clearRoute();
  if(map)map.flyTo({center:homeCoords,zoom:5,duration:reduce.matches?0:1800,padding:{top:0,left:0,bottom:0,right:0}});
  menu(word(6));
@@ -1162,8 +1165,63 @@ function finish(){
  modal.onclose=()=>{modal.onclose=null;overview();};
  modal.showModal();modal.append(contact,back);
 }
-function browse(){if(mode!=='home')overview();panelMinimised=false;view('home');setMobileDrawerOpen(true);$('v2-search').focus();}
-function show(f){openPartner(itemFor(f));}
+function browse(){
+ menu(word(17));
+ const input=element('input','v2-search-input'),list=element('div','world-list'),count=element('p');
+ input.type='search';input.placeholder=word(9);input.setAttribute('aria-label',word(9));
+ count.setAttribute('role','status');
+ const records=api.allFeatures().sort((a,b)=>a.properties.name.localeCompare(b.properties.name));
+ function render(){
+  const q=input.value.trim().toLocaleLowerCase();
+  const matches=records.filter(f=>!q||[f.properties.name,place(f)].join(' ').toLocaleLowerCase().includes(q)||window.SDCA_V2_THEMES.matchingTags(f,q).length);
+  list.replaceChildren();count.textContent=matches.length.toLocaleString()+' / '+records.length.toLocaleString();
+  function page(offset){
+   for(const f of matches.slice(offset,offset+50)){
+    const row=element('button','journey-row',f.properties.name);
+    row.append(element('small','',place(f)));row.onclick=()=>{modal.close();show(f);};list.append(row);
+   }
+   if(matches.length>offset+50){
+    const next=element('button','journey-row',(offset+51)+'–'+Math.min(offset+100,matches.length)+' ↓');
+    next.onclick=()=>{next.remove();page(offset+50);list.children[offset+50]?.focus();};list.append(next);
+   }
+  }
+  page(0);
+ }
+ input.oninput=render;modal.append(input,count,list);render();modal.showModal();input.focus();
+}
+function show(f){
+ const i=itemFor(f);
+ openPartner(find(i)===f?i:{...i,feature:f});
+}
+const summaries={
+ "1": "For Scintilla 2026, students in Japan and Loughborough exhibited their work together, continuing an eleven-year series of shared exhibitions.",
+ "69": "At IIT Bombay, Loughborough researchers shared their work on cutting the carbon cost of digital technology with colleagues from India and the UK.",
+ "71": "In November 2025, women from both universities formed teams to design wearable technology for sport and wellbeing.",
+ "29": "On placement at IBM, Arnaud Gillard worked on user experience design and won a hackathon at IBM Hursley.",
+ "10": "During Milan Design Week 2025, Loughborough student Fraser Rollafson exhibited work at Politecnico di Milano’s Interdependence exhibition.",
+ "56": "At Dutch start-up Polytential, Charles Elson designed interfaces for a system that analyses plastic waste automatically.",
+ "39": "Georgia Seymour spent six months at TU Delft studying how designers can help society move towards more sustainable ways of living.",
+ "21": "A seven-day brief from Seymourpowell led Isaac Broad to design Orpheus, a modular electric bike platform.",
+ "4": "Loughborough and Mimar Sinan led the SIDe project, working with disability groups on inclusive design research and training.",
+ "18": "Cambridge Consultants challenged Loughborough students to design a consumer or medical product that could improve wellbeing.",
+ "23": "During a year at PDD, Dhruv Patel explored how people would use the medical devices he helped design.",
+ "6": "In climate chambers at Loughborough, researchers tested whether an adidas cooling overshoe could keep players cooler and reduce perceived exertion.",
+ "65": "Loughborough and the Central Academy of Fine Arts taught virtual courses together in design thinking and user experience design.",
+ "8": "Loughborough doctoral researcher Lexy Martin worked with Jaguar Land Rover to explore how people interact with highly automated vehicles.",
+ "22": "Ed Sawford worked on Snapchat campaigns and promotional material for Formula 1 at Wieden+Kennedy.",
+ "13": "In Billund, Denmark, a Loughborough toy design intern helped design sets for LEGO NINJAGO.",
+ "16": "DCA gave Loughborough students seven days to design fitness equipment that would blend into a home.",
+ "27": "Alongside a visual merchandising placement at L’Oréal, Yuntong Deng developed an independent upcycling project.",
+ "28": "After working with Dyson’s Haircare and Floorcare teams, Samuel Pinn pursued an independent project on accessible design.",
+ "70": "The two design schools brought together ten speakers and 136 participants for a Design Research Society seminar in 2021.",
+ "38": "Loughborough led D.Doc, a European partnership with Middle East Technical University and others to improve doctoral education in design.",
+ "12": "A year at Shibaura Institute of Technology gave Naomi Vladuceanu the chance to explore Japanese design principles.",
+ "42": "During two semesters at RheinMain, Aysha Lilani worked on communication design projects for local clients.",
+ "24": "On placement at PriestmanGoode, Josephine Garcia contributed to an airline’s cabin interiors, wayfinding and onboard services.",
+ "41": "Fine Art student Holly Reed traced the influence of her Michigan exchange in her ceramic sculptures and exploration of touch.",
+ "26": "At Disney Consumer Products, Isabel Babawale worked on product catalogues, approvals and retail design."
+};
+const summary=c=>summaries[caseNumber(c)]||c.summary;
 const portraits={55:'csilla-buda-thumbnail',96:'imogen-pask-thumbnail',95:'harry-rigler-case-study',94:'roshan-zavery-thumbnail',29:'arnaud-gillard-thumbnail',42:'aysha-lilani-thumbnail',46:'antoine-graham',48:'libby-feller-case-study',89:'alice-burnhope-thumbnail',90:'alice-burnhope-thumbnail'};
 function caseNumber(c){return Number(c?.id.split('-').pop());}
 function photo(c){
@@ -1176,14 +1234,16 @@ function photo(c){
  return img;
 }
 function renderStory(f,i){
+ performance.mark('gcn-partner-open');
  const c=story(i),body=element('section','story');
  const params=new URLSearchParams({partner:f?.properties.name||i.name});
+ if(f?.id!=null)params.set('id',f.id);
  if(c){
   params.set('case',c.id);
   body.lang='en';
   const img=photo(c);if(img)body.append(img);
-  body.append(element('h3','',c.title),element('p','',c.summary));
-  const source=element('a','source-link',word(18)+' ↗');
+  body.append(element('h3','',c.title),element('p','',summary(c)));
+  const source=element('a','v2-spot-link gcn-case-action',word(18)+' ↗');
   source.href=c.url;source.target='_blank';source.rel='noopener noreferrer';
   if((evidence(f,i)?.cases.length||0)>1)body.append(source);
  }else{
@@ -1198,8 +1258,8 @@ function renderStory(f,i){
  spot.querySelector('.v2-spot-header').insertBefore(copy,spot.querySelector('.v2-icon-btn'));
  const more=evidence(f,i)?.cases||[];
  if(more.length>1){
-  const other=element('details','more');other.append(element('summary','',word(2)+' · '+more.length));
-  for(const entry of more){
+  const other=element('details','more');other.append(element('summary','',({'zh-CN':'更多案例','zh-TW':'更多案例',ar:'قصص أخرى',hi:'अन्य कहानियाँ'}[$('language-select').value]||'Other stories')+' · '+(more.length-1)));
+  for(const entry of more.filter(x=>x.id!==c.id)){
    const b=element('button','case-row',entry.title);
    b.onclick=()=>openPartner({...i,caseStudy:entry,feature:f},true);
    other.append(b);
@@ -1209,9 +1269,9 @@ function renderStory(f,i){
 }
 function follow(){
  const hash=new URLSearchParams(location.hash.slice(1));
- const f=api.allFeatures().find(x=>x.properties.name===hash.get('partner'));
+ const f=api.allFeatures().find(x=>hash.has('id')?String(x.id)===hash.get('id'):x.properties.name===hash.get('partner'));
  if(!f)return;
- const i=itemFor(f),c=evidence(f,i)?.cases.find(c=>c.id===hash.get('case'));
+ const i={...itemFor(f),feature:f},c=evidence(f,i)?.cases.find(c=>c.id===hash.get('case'));
  openPartner(c?{...i,caseStudy:c}:i);
 }
 function ready(){
@@ -1228,6 +1288,7 @@ function ready(){
  actions();
  if(!exhibition){if(map&&!exhibitionMapReady)map.once('load',follow);else follow();window.addEventListener('hashchange',follow);}
  if(!map&&mode==='home')paintAtlas();
+ if(filter.checked||$('v2-search').value)search();
 }
 choose.disabled=$('v2-start-tour').disabled=true;
 const atlas=element('section','atlas'),chart=element('div','atlas-map'),atlasName=element('strong');
@@ -1237,6 +1298,7 @@ function paintAtlas(selected){
   atlas.append(chart,atlasName);document.body.append(atlas);
   chart.setAttribute('aria-hidden','true');
   const link=element('button','atlas-button',word(17)+' →');link.onclick=browse;atlas.append(link);
+  $('language-select').addEventListener('change',()=>link.textContent=word(17)+' →');
  }
  const project=([x,y])=>[3*(180+x),3*(90-y)];
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
@@ -1246,7 +1308,9 @@ function paintAtlas(selected){
   const c=document.createElementNS(svg.namespaceURI,'circle');
   c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);c.setAttribute('fill',colour);svg.append(c);
  };
- for(const f of api.mapFeatures())dot(f,2.7,api.mapCategoryOf(f)==='placement'?'#ff92cb':'#ede4ff');
+ for(const f of api.mapFeatures())dot(f,3,api.mapCategoryOf(f)==='placement'?'#ff92cb':'#361460');
+ const origin={geometry:{coordinates:homeCoords}};
+ dot(origin,10,'#ffc74266');dot(origin,5,'#ffcf58');
  if(located(selected)){
   const [x,y]=project(selected.geometry.coordinates);
   const line=document.createElementNS(svg.namespaceURI,'path');
