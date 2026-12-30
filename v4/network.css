@@ -1,0 +1,53 @@
+:root{--v4-fg:#34145b;--v4-bg:#fcfaff;--v4-line:#dcd2e7;--v4-accent:#a00059}
+@media(prefers-color-scheme:dark){:root{--v4-fg:#f8f1ff;--v4-bg:#231435;--v4-line:#574568;--v4-accent:#ffa3cf}}
+body.flat :is(#map,#reset-europe,#map-move){display:none!important}
+.atlas{position:fixed;inset:13% 4% 16% 450px;display:grid;align-content:center;text-align:center;justify-items:center;color:white;font:600 18px/1.3 system-ui;gap:12px}
+.atlas-map{width:100%;background:url(land.svg) center/contain no-repeat}
+.atlas-map svg{width:100%;display:block}
+.atlas-button{border:1px solid #ffffff70;border-radius:30px;padding:12px 20px;color:#fff;background:#35165a;font:600 14px system-ui;cursor:pointer}
+body:not([data-view=home]) .atlas-button,body[data-view=home] .atlas strong{display:none}
+body[data-view=spotlight] .atlas{inset:10% 590px 12% 4%}
+body[data-view=tour] .atlas{left:46%}
+#v2-root #v2-home{overflow-y:auto}
+#v2-root .journey-tools{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:12px 0 5px;flex-wrap:wrap;color:var(--v4-fg)}
+#v2-root .journey-choose,#v2-root .story-copy,.case-row{min-height:40px;background:none;color:var(--v4-accent);line-height:1.3;font-family:inherit;font-size:13px;font-weight:650;padding:0;border:none}
+.story-filter{display:flex;align-items:center;gap:6px;font-size:13px;min-height:40px;cursor:pointer}
+.story-filter input{width:17px;height:17px;accent-color:#ab0063;margin:0}
+#v2-root .v2-search-result{display:grid;gap:4px;text-align:start}
+.journey-menu{box-sizing:border-box;position:fixed;margin:auto;max-height:87dvh;width:min(470px,92vw);background:var(--v4-bg);color:var(--v4-fg);font:500 15px/1.4 system-ui;border:0;border-radius:23px;padding:26px;box-shadow:0 25px 60px #19012b55}
+.journey-menu::backdrop{background:#190c35aa;backdrop-filter:blur(6px)}
+.journey-menu h2{font-size:26px;letter-spacing:-.04em;margin:0 40px 20px 0;line-height:1.14}
+.journey-menu button,.case-row{color:inherit;cursor:pointer;background:transparent;border:0;font:inherit;min-height:44px}
+.journey-menu .journey-row,.case-row{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;width:100%;border-top:1px solid var(--v4-line);text-align:start}
+.journey-row small{white-space:nowrap;color:var(--v4-accent);font-weight:650}
+.close-journey{position:absolute;top:12px;right:14px;width:44px;font-size:26px!important}
+.journey-row:hover,.case-row:hover,.journey-choose:hover,.story-copy:hover{text-decoration:underline}
+#v2-root #v2-spotlight{max-height:calc(100dvh - 120px);overflow:auto;overscroll-behavior:contain}
+#v2-root #v2-spotlight h2{font-size:clamp(26px,3vw,37px);margin-top:14px}
+#v2-spotlight .v2-spot-header{flex-wrap:wrap}
+.story{display:flow-root;margin:16px 0 6px;color:var(--v4-fg);font-size:15px;line-height:1.52}
+.story h3{font-size:19px;line-height:1.23;letter-spacing:-.02em;margin:0}
+.story p{margin:8px 0}
+.source-link{color:var(--v4-accent);font-size:14px;font-weight:650}
+.work-photo{width:100%;max-height:210px;object-fit:cover;margin-bottom:12px;border-radius:13px}
+.student-photo{float:inline-start;width:76px;height:89px;object-fit:cover;border-radius:12px;margin-inline-end:14px;margin-bottom:6px}
+.more{clear:both;border-top:1px solid var(--v4-line);margin-top:14px;color:var(--v4-fg);font-size:14px}
+.more summary{cursor:pointer;padding:14px 0;font-weight:650}
+body:not(.v2-exhibition) #v2-root #v2-tour-card{max-height:85dvh;overflow:auto;overscroll-behavior:contain}
+#v2-root #v2-tour-card h2{font-size:clamp(24px,3vw,38px)}
+@media(max-width:900px){.atlas,body[data-view=spotlight] .atlas,body[data-view=tour] .atlas{inset:9% 2% auto;max-height:55dvh;top:15%;font-size:15px}.atlas-map{max-width:84dvh}}
+@media(max-width:680px){
+ #v2-root #v2-spotlight{max-height:66dvh}
+ #v2-root .journey-tools{margin-top:0}
+ #v2-root .v2-search-input{font-size:16px}
+ #v2-root #v2-search-results{max-height:37dvh}
+ body:not(.v2-exhibition) #v2-root #v2-tour-card{max-height:58dvh}
+ body[data-view=home] .atlas{inset:20% 3% 25%}
+ body:not([data-view=home]) .atlas strong{display:none}
+ .story{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){#v2-root *,#v2-root *::before,#v2-root *::after{transition:none!important;animation:none!important}}
+#v2-root #v2-home .v2-accolade{margin:15px 0 3px}
+#v2-root #v2-home .v2-h1{margin-block:14px 8px}
+#v2-tour-card .work-photo{max-height:135px}
+@media(max-width:680px){#v2-tour-card .work-photo{max-height:90px}}
