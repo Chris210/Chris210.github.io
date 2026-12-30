@@ -73,14 +73,30 @@ const find=i=>i?.feature||api.findFeature(i);
 const located=f=>Array.isArray(f?.geometry?.coordinates)&&f.geometry.coordinates.length===2&&f.geometry.coordinates.every(Number.isFinite)&&!(f.geometry.coordinates[0]===0&&f.geometry.coordinates[1]===0);
 const field=(p,...names)=>names.map(k=>p?.[k]).find(v=>v!==undefined&&v!==null&&String(v).trim());
 // Use geographic metadata rather than a placeholder in V2 partner views.
+const countries=new Map(['United Kingdom','United States','Denmark','Sweden','Germany','France','Italy','Japan','Netherlands','Canada','Australia','Singapore','Hong Kong','Taiwan','Turkey','Norway','Spain','Finland','India','China','Saudi Arabia','New Zealand','Belgium','Austria','Portugal','Ireland','Switzerland','Bulgaria','South Korea','Poland','Greece','South Africa','United Arab Emirates','Malaysia','Thailand','Brazil','Mexico','Indonesia','Vietnam','Pakistan','Iceland','Argentina','Israel','Luxembourg','Hungary','Romania','Czech Republic'].map(c=>[c.toLowerCase(),c]));
+for(const [code,country] of Object.entries({uk:'United Kingdom',gb:'United Kingdom',us:'United States',usa:'United States',de:'Germany',dk:'Denmark',fr:'France',tw:'Taiwan',uae:'United Arab Emirates'}))countries.set(code,country);
 const partnerPlaceFromRecords=f=>{
- const recorded=tourLocationFromRecords(f);
- if(recorded.city&&recorded.country)return recorded;
  const p=f?.properties||{};
- const city=String(field(p,'city','town','locality','municipality')||recorded.city||'').trim();
- const rawCountry=String(field(p,'country_name','country')||recorded.country||'').trim();
- const aliases={'uk':'United Kingdom','gb':'United Kingdom','us':'United States','usa':'United States','de':'Germany','dk':'Denmark','fr':'France'};
- return {city,country:aliases[rawCountry.toLowerCase()]||rawCountry};
+ const city=field(p,'city','town','locality','municipality');
+ const country=field(p,'country_name','country');
+ const found=new Map();
+ // A placement may list several locations. Only combine a city and country from the same record.
+ const add=(raw,isAddress=false)=>{
+  const parts=String(raw||'').split(',').map(s=>s.trim()).filter(Boolean);
+  const label=countries.get(parts.pop()?.toLowerCase());
+  if(!label)return;
+  const town=parts.length===1||isAddress?parts.pop()?.replace(/^(?:\d{4,6} )|(?: \d{4,6})$/g,''):'';
+  const valid=town&&!(isAddress&&/^[A-Z]{2}$/.test(town))&&!/\d|\b(road|street|hill|lane|drive|avenue|house|park|building|floor|unit|campus|square|way|centre)\b/i.test(town);
+  if(!found.has(label)||valid&&!found.get(label))found.set(label,valid?town:'');
+ };
+ add(p.address_verified,true);
+ if(found.size===0){
+  for(const line of [p.location,...(Array.isArray(p.placement_locations)?p.placement_locations:[])])
+   for(const part of String(line||'').split('|'))add(part);
+ }
+ if(!found.size&&p.group==='Exchange Programme'&&p.name?.includes(','))add(p.name?.split(',').pop());
+ const label=country?(countries.get(String(country).toLowerCase())||country):[...found.keys()].join(' / ');
+ return {city:city||found.get(label)||'',country:label};
 };
 // A regional display convention only; original directory properties stay intact.
 const isHongKongLocation=value=>/^(?:hk|hong kong(?:\s+(?:sar|special administrative region))?(?:,\s*china)?|香港(?:特别行政区|特別行政區)?|中国香港特别行政区|中國香港特別行政區)$/i.test(String(value||'').trim());
@@ -143,7 +159,9 @@ tourCaseAction.id='v2-tour-case-study';
 tourCaseAction.hidden=true;
 $('v2-tour-website').before(tourCaseAction);
 // Opening evidence should not let the guided tour advance in the background.
-tourCaseAction.addEventListener('click',()=>pauseTour());
+$('v2-tour-card').addEventListener('click',e=>{
+ if(e.target.closest('a'))pauseTour();
+});
 // A deliberately unhurried editorial pace: travel, settle, then linger.
 let TOUR_DWELL_MS=exhibitionRequested?15000:11500;
 const TOUR_TRAVEL_MS=3100;
@@ -208,7 +226,7 @@ function showSelectedPartnerMarker(item){
  if(!map)return;
  clearSelectedPartnerMarker();
  const feature=find(item);
- if(!located(feature)||!api.isMapFeatureVisible(feature))return;
+ if(!located(feature))return;
  // Mapbox's HTML marker stays exactly on the partner coordinates throughout camera flights.
  const pin=element('div','v2-selected-marker');
  pin.setAttribute('role','img');
@@ -321,9 +339,9 @@ function refreshAudienceOrder(){
  if(changed){
   ordered.splice(0,ordered.length,...ranked);
   tiles();
-  if(mode==='spotlight'&&activeSpotlightItem&&!activeSpotlightItem.feature){
+  if(mode==='spotlight'&&activeSpotlightItem){
    const position=spot.querySelector('.v2-spot-footer > span');
-   if(position)position.textContent='Featured partner '+(ordered.indexOf(activeSpotlightItem)+1)+' of 50';
+   if(position)position.textContent='Featured partner '+(ordered.findIndex(x=>x.name===activeSpotlightItem.name)+1)+' of 50';
   }
  }
  // Also refresh the audience label if a country becomes known but its order ties.
@@ -520,52 +538,61 @@ function stopTimer(){
 function overview(){
  if(exhibition){location.href=exhibitionHome;return;}
  stopTimer();if(tourPlaceAbortController){tourPlaceAbortController.abort();tourPlaceAbortController=null;}clearTourArrival();clearTourMarker();tourSequence++;tourPhase='idle';map?.stop();panelMinimised=false;view('home');
- // Use the original country's reset camera, not an Atlantic placeholder.
- 
+
 }
 function openDirectory(){stopTimer();if(tourPlaceAbortController){tourPlaceAbortController.abort();tourPlaceAbortController=null;}clearTourArrival();clearTourMarker();tourSequence++;tourPhase='idle';directory();view('directory');}
+// Keep a title match tied to the selected case in both search interfaces.
+function searchMatch(f,q){
+ const p=f.properties,entry=evidence(f);
+ const selected=q.length>2?entry?.cases.find(c=>c.title.toLocaleLowerCase().includes(q)):undefined;
+ const text=[p.name,p.description,p.location,place(f),entry?.name,featuredNames.get(f.id)].join(' ').toLocaleLowerCase();
+ const tagMatches=q?window.SDCA_V2_THEMES?.matchingTags(f,q)||[]:[];
+ if(!selected&&!text.includes(q)&&!tagMatches.length)return null;
+ return {f,selected,tagMatches};
+}
 function search(){
  const q=$('v2-search').value.trim().toLocaleLowerCase(),box=$('v2-search-results');box.replaceChildren();
  if(!q&&!filter.checked){box.hidden=true;return;}
  // Search the entire authoritative world index; the map viewport never limits results.
  const themes=window.SDCA_V2_THEMES;
+ const query=normalize(q);
  const candidates=api.allFeatures().filter(f=>!filter.checked||evidence(f)).map(f=>{
-  const p=f.properties||{};
-  const ordinary=[...(evidence(f)?.cases||[]).map(c=>c.title),p.name,p.description,p.location,p.city,p.country].join(' ').toLocaleLowerCase().includes(q);
-  const tagMatches=themes?.matchingTags(f,q)||[];
+  const match=searchMatch(f,q);
+  if(!match)return null;
+  const p=f.properties;
   const record=themes?.get(f);
   const name=normalize(p.name||'');
-  const query=normalize(q);
   const evidenceScore=record?.basis?.startsWith('case_study')?5:
     record?.basis?.startsWith('official_')?4:
     record?.basis==='sector_inferred_pending_website'?2:
     record?.basis==='school_strategy_pending'?1:0;
-  return {f,ordinary,tagMatches,evidenceScore,exactName:name===query,nameStarts:name.startsWith(query)};
- }).filter(x=>x.ordinary||x.tagMatches.length);
+  return {...match,evidenceScore,exactName:name===query,nameStarts:name.startsWith(query)};
+ }).filter(Boolean);
  // When a user types a theme, partners with directly matching themes surface first.
  candidates.sort((a,b)=>Number(b.exactName)-Number(a.exactName) ||
     Number(b.nameStarts)-Number(a.nameStarts) ||
     Number(b.tagMatches.length>0)-Number(a.tagMatches.length>0) ||
     b.evidenceScore-a.evidenceScore ||
-    Number(b.ordinary)-Number(a.ordinary) ||
+    Number(Boolean(b.selected))-Number(Boolean(a.selected)) ||
     String(a.f.properties?.name||'').localeCompare(String(b.f.properties?.name||'')));
  const matches=filter.checked?candidates:candidates.slice(0,35);
  if(!filter.checked&&candidates.length>35){
   const count=element('div','v2-empty',candidates.length+' matching partners · showing first 35. Refine your search to narrow results.');
   box.append(count);
  }
- matches.forEach(({f,tagMatches})=>{
+ matches.forEach(({f,selected,tagMatches})=>{
   const b=element('button','v2-search-result');
   b.append(element('span','',f.properties?.name||'Partner'));
+  if(selected)b.append(element('small','',selected.title));
   const locationLabel=place(f);
-  if(locationLabel)b.append(element('small','',locationLabel));
+  if(locationLabel&&!f.properties.name.endsWith(', '+locationLabel))b.append(element('small','',locationLabel));
   if(tagMatches.length){
     b.append(element('small','gcn-search-result-themes gcn-search-result-theme-match',tagMatches.map(tag=>themes.displayLabel(tag)).join(' · ')));
   }else{
     const listed=themes?.displayForFeature(f)||[];
     if(listed.length)b.append(element('small','gcn-search-result-themes',listed.join(' · ')));
   }
-  b.onclick=()=>{box.hidden=true;show(f);};box.append(b);
+  b.onclick=()=>{box.hidden=true;show(f,selected);};box.append(b);
  });
  if(!candidates.length)box.append(element('div','v2-empty',api.status()==='ready'?'No matching partners found.':'Loading the worldwide directory…'));
  box.hidden=false;
@@ -680,30 +707,6 @@ function clearTourMarker(){
 }
 // Locate the current pin by its city and country (never display raw coordinates).
 // Mapbox reverse-geocoding results are shown transiently, not stored in GitHub.
-function tourLocationFromRecords(f){
- const p=f?.properties||{};
- const candidates=[p.location,...(Array.isArray(p.placement_locations)?p.placement_locations:[]),p.address_verified];
- const countryNames={
-  'uk':'United Kingdom','united kingdom':'United Kingdom','usa':'United States',
-  'us':'United States','united states':'United States',
-  'denmark':'Denmark','sweden':'Sweden','germany':'Germany','france':'France',
-  'italy':'Italy','japan':'Japan','netherlands':'Netherlands',
-  'canada':'Canada','australia':'Australia','singapore':'Singapore',
-  'hong kong':'Hong Kong','taiwan':'Taiwan','tw':'Taiwan','turkey':'Turkey','norway':'Norway',
-  'spain':'Spain','finland':'Finland'
- };
- for(const candidate of candidates){
-  if(typeof candidate!=='string'||candidate.includes('|'))continue;
-  const parts=candidate.split(',').map(p=>p.trim()).filter(Boolean);
-  if(parts.length<2)continue;
-  const country=countryNames[parts[parts.length-1].toLowerCase()];
-  const city=parts[0];
-  if(country&&city&&!/^\d/.test(city)&&!/\b(road|street|hill|lane|drive|avenue)\b/i.test(city)){
-   return {city,country};
-  }
- }
- return {city:'',country:''};
-}
 function tourLocationNode(data){
  const {city,country}=locationParts(data);
  if(!city&&!country)return document.createDocumentFragment();
@@ -762,7 +765,7 @@ function showTourMarker(item){
  if(!map)return;
  clearTourMarker();
  const f=find(item);
- if(!located(f)||!api.isMapFeatureVisible(f))return;
+ if(!located(f))return;
  const pin=element('div','v2-tour-site-marker');
  pin.append(element('span','v2-tour-site-dot'));
  const label=element('div','v2-tour-site-label');
@@ -779,7 +782,7 @@ function showTourMarker(item){
 function drawExhibitionConnection(feature){
  if(!map){paintAtlas(feature);return;}
  if(!located(feature)||!exhibitionMapReady){clearRoute();return;}
- const start=[-1.2284,52.7653],end=feature.geometry.coordinates;
+ const start=homeCoords,end=feature.geometry.coordinates;
  const rad=Math.PI/180,vec=p=>[Math.cos(p[1]*rad)*Math.cos(p[0]*rad),Math.cos(p[1]*rad)*Math.sin(p[0]*rad),Math.sin(p[1]*rad)];
  const a=vec(start),b=vec(end),omega=Math.acos(Math.max(-1,Math.min(1,a.reduce((sum,v,i)=>sum+v*b[i],0))));
  const points=[];
@@ -828,7 +831,7 @@ function beginTourStep(){
  tourPhase='travel';
  tourRemainingMs=TOUR_DWELL_MS;
  const item=route[tourIndex];
- activeTourPlace=tourLocationFromRecords(find(item));
+ activeTourPlace=partnerPlaceFromRecords(find(item));
  // Render the destination marker before the camera starts its flight.
  
  showTourMarker(item);
@@ -976,7 +979,7 @@ function highlight(){
   const key=JSON.stringify([i.name,f.geometry.coordinates]);
   if(seen.has(key))continue;
   seen.add(key);
-  features.push({type:'Feature',properties:{name:i.name,markerType:api.mapCategoryOf(f)},geometry:f.geometry});
+  features.push({type:'Feature',properties:{recordId:f.id,name:i.name,markerType:api.mapCategoryOf(f)},geometry:f.geometry});
  }
  const collection={type:'FeatureCollection',features};
  const existing=map.getSource('v2-key-partners');
@@ -1038,6 +1041,7 @@ function highlight(){
   categoryRefreshPending=false;
   updateDiskCoverage();
   map?.on('click','v2-key-clusters',e=>{
+   if(mode==='tour')return;
    const f=e.features?.[0];if(!f)return;
    map.getSource('v2-key-partners').getClusterExpansionZoom(f.properties.cluster_id,(err,zoom)=>{
     if(!err)map.easeTo({center:f.geometry.coordinates,zoom:Math.max(zoom,map.getZoom()+1),duration:600,essential:false});
@@ -1081,9 +1085,9 @@ const evidence=(f,i)=>window.SDCA_V2_CASE_STUDIES.findPartner(f,i);
 const story=i=>i?.caseStudy||evidence(find(i),i)?.cases[0];
 const itemFor=f=>itemOf(f)||{name:f.properties.name,feature:f,group:api.mapCategoryOf(f)==='exchange'?'academic':'employers'};
 let route=[],trail=[],arcFrame,previous=null,lastFocus,returnOpen=false;
-const cases=new Map(), homeCoords=[-1.2284,52.7653];
+const featuredNames=new Map(),cases=new Map(), homeCoords=[-1.2284,52.7653];
 function dim(active){
- if(!map)return;
+ if(!map||!exhibitionMapReady)return;
  const canvas=map.getCanvas();
  canvas.style.filter=active?'saturate(.69)':'';
  for(const id of ['v2-key-points','v2-key-count','v2-key-labels']){
@@ -1108,7 +1112,7 @@ function restoreView(){
  if(previous)map.jumpTo(previous);
  previous=null;
  history.replaceState(null,'',location.pathname+location.search);
- requestAnimationFrame(()=>{if(mode==='home'){setMobileDrawerOpen(returnOpen);if(lastFocus?.isConnected&&lastFocus.offsetWidth)lastFocus.focus({preventScroll:true});else mobileDrawerToggle.offsetWidth?mobileDrawerToggle.focus():$('v2-search').focus({preventScroll:true});}});
+ requestAnimationFrame(()=>{if(mode==='home'&&!document.querySelector('dialog[open]')){setMobileDrawerOpen(returnOpen);if(lastFocus?.isConnected&&lastFocus.offsetWidth)lastFocus.focus({preventScroll:true});else mobileDrawerToggle.offsetWidth?mobileDrawerToggle.focus():$('v2-search').focus({preventScroll:true});}});
 }
 const panel=element('div','journey-tools'),choose=element('button','journey-choose'),filter=element('input'),caption=element('span'),check=element('label','story-filter');
 filter.type='checkbox';filter.onchange=search;check.append(filter,caption);
@@ -1158,12 +1162,16 @@ function finish(){
  stopTimer();clearTourArrival();clearTourMarker();clearRoute();
  if(map)map.flyTo({center:homeCoords,zoom:5,duration:reduce.matches?0:1800,padding:{top:0,left:0,bottom:0,right:0}});
  menu(word(6));
- const contact=element('button','journey-row',$('v2-collaborate-trigger')?.innerText||word(6));
+ const contact=element('button','journey-row',$('v2-collaborate-trigger')?.textContent||word(6));
  const back=element('button','journey-row',word(7));
  back.onclick=()=>modal.close();
- contact.onclick=()=>{modal.close();$('v2-collaborate-trigger')?.click();};
- modal.onclose=()=>{modal.onclose=null;overview();};
- modal.showModal();modal.append(contact,back);
+ modal.returnValue='';
+ contact.onclick=()=>modal.close('contact');
+ modal.onclose=()=>{
+  modal.onclose=null;overview();
+  if(modal.returnValue==='contact')$('v2-collaborate-trigger')?.click();
+ };
+ modal.append(contact,back);modal.showModal();
 }
 function browse(){
  menu(word(17));
@@ -1173,12 +1181,14 @@ function browse(){
  const records=api.allFeatures().sort((a,b)=>a.properties.name.localeCompare(b.properties.name));
  function render(){
   const q=input.value.trim().toLocaleLowerCase();
-  const matches=records.filter(f=>!q||[f.properties.name,place(f)].join(' ').toLocaleLowerCase().includes(q)||window.SDCA_V2_THEMES.matchingTags(f,q).length);
+  const matches=q?records.map(f=>searchMatch(f,q)).filter(Boolean):records.map(f=>({f}));
   list.replaceChildren();count.textContent=matches.length.toLocaleString()+' / '+records.length.toLocaleString();
   function page(offset){
-   for(const f of matches.slice(offset,offset+50)){
+   for(const {f,selected} of matches.slice(offset,offset+50)){
     const row=element('button','journey-row',f.properties.name);
-    row.append(element('small','',place(f)));row.onclick=()=>{modal.close();show(f);};list.append(row);
+    const label=selected?.title||place(f);
+    if(label&&!f.properties.name.endsWith(', '+label))row.append(element('small','',label));
+    row.onclick=()=>{modal.close();show(f,selected);};list.append(row);
    }
    if(matches.length>offset+50){
     const next=element('button','journey-row',(offset+51)+'–'+Math.min(offset+100,matches.length)+' ↓');
@@ -1189,9 +1199,11 @@ function browse(){
  }
  input.oninput=render;modal.append(input,count,list);render();modal.showModal();input.focus();
 }
-function show(f){
- const i=itemFor(f);
- openPartner(find(i)===f?i:{...i,feature:f});
+function show(f,caseStudy){
+ if(!f)return;
+ const item=itemFor(f);
+ const name=item.feature||find(item)?.id===f.id?item.name:f.properties.name;
+ openPartner({...item,name,feature:f,caseStudy:caseStudy||undefined});
 }
 const summaries={
  "1": "For Scintilla 2026, students in Japan and Loughborough exhibited their work together, continuing an eleven-year series of shared exhibitions.",
@@ -1269,10 +1281,11 @@ function renderStory(f,i){
 }
 function follow(){
  const hash=new URLSearchParams(location.hash.slice(1));
- const f=api.allFeatures().find(x=>hash.has('id')?String(x.id)===hash.get('id'):x.properties.name===hash.get('partner'));
- if(!f)return;
- const i={...itemFor(f),feature:f},c=evidence(f,i)?.cases.find(c=>c.id===hash.get('case'));
- openPartner(c?{...i,caseStudy:c}:i);
+ const all=api.allFeatures(),name=hash.get('partner');
+ const f=all.find(x=>String(x.id)===hash.get('id')&&(!name||x.properties.name===name))||
+  all.find(x=>x.properties.name===name);
+ if(!f){if(mode==='spotlight')overview();return;}
+ show(f,evidence(f)?.cases.find(c=>c.id===hash.get('case')));
 }
 function ready(){
  const ok=api.status()==='ready';
@@ -1280,14 +1293,22 @@ function ready(){
  if(!ok){choose.disabled=false;choose.textContent='Retry loading partners';choose.onclick=()=>location.reload();return;}
  for(const f of api.allFeatures()){
   const i=itemFor(f);
+  if(!i.feature)featuredNames.set(f.id,[i.name,...(i.aliases||[])].join(' '));
   for(const c of evidence(f,i)?.cases||[]){
    const k=caseNumber(c);
    if(!cases.has(k)||located(f))cases.set(k,{...i,feature:f,caseStudy:c});
   }
  }
  actions();
- if(!exhibition){if(map&&!exhibitionMapReady)map.once('load',follow);else follow();window.addEventListener('hashchange',follow);}
- if(!map&&mode==='home')paintAtlas();
+ if(!exhibition){
+  if(map&&!exhibitionMapReady)map.once('load',()=>{
+   if(mode==='spotlight'){flyTo(activeSpotlightItem);drawExhibitionConnection(find(activeSpotlightItem));}
+   else if(mode==='home')follow();
+  });
+  else follow();
+  window.addEventListener('hashchange',follow);
+ }
+ if(!map&&mode==='home'&&!atlas.isConnected)paintAtlas();
  if(filter.checked||$('v2-search').value)search();
 }
 choose.disabled=$('v2-start-tour').disabled=true;
@@ -1324,17 +1345,23 @@ function paintAtlas(selected){
 window.SDCA_V2={show,browse,
  pauseTour(){pauseTour();},
  handleMapClick(e){
+  if(mode==='tour'){if(!exhibition)pauseTour();return true;}
   if(!map.getLayer('v2-key-points')||!map.getLayer('v2-key-clusters'))return false;
   const hits=map.queryRenderedFeatures(e.point,{layers:['v2-key-points','v2-key-clusters']});
   if(!hits.length)return false;
   const f=hits[0];
   if(!f.properties?.cluster&&!api.getMapCategoryVisibility()[f.properties?.markerType])return false;
    if(f.properties?.cluster){return true;} // Layer-specific cluster handler zooms into the group.
-  const item=itemOf(f);
-  if(item){openPartner(item);return true;}
+  const record=api.allFeatures().find(x=>String(x.id)===String(f.properties.recordId));
+  if(record){show(record);return true;}
   return false;
  },
- handleMapFeature(f){const item=itemOf(f);if(!item){show(f);return true;}if(mode==='tour'){pauseTour();return true;}openPartner(item,true);return true;},
+ handleMapFeature(f){
+  if(mode==='tour'){if(!exhibition)pauseTour();return true;}
+  // Render the original entry. Mapbox serialises array properties as strings.
+  show(api.allFeatures().find(x=>String(x.id)===String(f.id))||f);
+  return true;
+ },
  openPartner(name){const item=featured.find(i=>normalize(i.name)===normalize(name));if(item)openPartner(item);}
 };
 tabs();refreshAudienceOrder();tiles();directory();view('home');
@@ -1342,7 +1369,8 @@ Promise.resolve(window.__sdcaV2IpCountryPromise).then(refreshAudienceOrder).catc
 $('v2-view-all').onclick=openDirectory;
 $('v2-directory-back').onclick=overview;$('v2-directory-print').onclick=()=>window.print();
 $('v2-overlay-scrim').onclick=overview;
-$('v2-compact-search').onclick=()=>{if(mode==='home'&&panelMinimised){panelMinimised=false;view('home');}else overview();$('v2-search').focus();};
+$('v2-compact-search').onclick=()=>{if(mode==='home'&&panelMinimised){panelMinimised=false;view('home');}else overview();
+ requestAnimationFrame(()=>{setMobileDrawerOpen(true);$('v2-search').focus();});};
 $('v2-return-home').onclick=()=>{if(mode==='home'&&panelMinimised){panelMinimised=false;view('home');}else overview();};
 $('v2-collapse').onclick=()=>{panelMinimised=!panelMinimised;view('home');};
 $('language-select')?.addEventListener('change',()=>{
@@ -1355,7 +1383,7 @@ $('language-select')?.addEventListener('change',()=>{
   }
 });
 $('v2-search').addEventListener('input',search);
-$('v2-search').addEventListener('keydown',e=>{if(e.key==='Enter')$('v2-search-results').querySelector('button:not([disabled])')?.click();});
+$('v2-search').addEventListener('keydown',e=>{if(e.key==='Enter'&&!$('v2-search-results').hidden)$('v2-search-results').querySelector('button:not([disabled])')?.click();});
 $('v2-start-tour').onclick=()=>launch(0);$('v2-exit-tour').onclick=overview;
 $('v2-tour-pause').onclick=()=>playing?pauseTour():playTour();
 $('v2-tour-prev').onclick=()=>stepTour(-1);$('v2-tour-next-btn').onclick=()=>stepTour(1);
